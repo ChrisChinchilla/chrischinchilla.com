@@ -542,6 +542,14 @@ playlist, the old `/videos/<slug>-<id>` URL can't be rebuilt from a title, so th
 2. **No redirects** from any old archive URLs to category-based URLs if those old routes are
    eventually removed.
 
+3. **Newsletter links vs. Raindrop cleanup (parked 2026-11-27).** `src/pages/newsletter/[id].astro`
+   fetches each issue's links live from Raindrop collection `45559645` at build, so deleting the
+   tagged bookmarks after publishing drops them from the issue on the next build. A first attempt
+   (since reverted, not committed) saved per-issue JSON snapshots to
+   `src/data/newsletter-links/<id>.json` via an npm script and had the page prefer them over the
+   live fetch. It worked but needed a manual step per issue, and existing issues had no
+   snapshots. Chris thinks there is a better approach; revisit the design from scratch.
+
 ### Next priorities
 
 The remaining archive consolidation and redirect decision is deliberately deferred at
