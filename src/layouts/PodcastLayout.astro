@@ -184,8 +184,7 @@ const breadcrumbItems = [
                 <a href="#qa-heading" class="font-medium">Skip to the condensed Q&amp;A</a>
               </p>
             )}
-            <!-- TODO: Improve this -->
-            <div class="my-2" set:html={truncateMarkdown(podcast.description, { limit: 2000, ellipsis: true })} />
+            <div class="my-2" set:html={podcast.description} />
           </div>
         </article>
       </div>
