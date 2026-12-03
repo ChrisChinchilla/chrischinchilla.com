@@ -1,6 +1,6 @@
 ---
 title: 'Vale VSCode 1.6.0: upstream release monitoring'
-publishDate: 2026-01-01T00:00:00.000Z
+publishDate: 2026-12-01T00:00:00.000Z
 author: Chris Ward
 categories:
   - tech
@@ -12,9 +12,7 @@ summary: >-
   Vale VSCode 1.6.0 adds monitoring of new Vale and Vale Language Server releases, so the extension is checked against upstream changes sooner.
 ---
 
-%% TODO: Set the real publishDate (currently a placeholder). %%
-
-[Vale VSCode](/software/vale-vscode) is the Visual Studio Code extension for [Vale](https://vale.sh/), the prose linter. [Version 1.6.0](https://github.com/ChrisChinchilla/vale-vscode/releases/tag/v1.6.0) is out. It is a small release, and its one change is about how the project keeps up with Vale itself.
+[Vale VSCode](/software/vale-vscode) is the Visual Studio Code extension for [Vale](https://vale.sh/), the prose linter. [Version 1.6.0](https://github.com/ChrisChinchilla/vale-vscode/releases/tag/v1.6.0) is out. It is a small release, mostly about how the project keeps up with Vale itself.
 
 ## Upstream monitoring
 
@@ -22,13 +20,13 @@ The extension relies on two upstream projects: the Vale command line tool and th
 
 The release adds monitoring of new releases of both projects. The project notes describe a weekly scheduled task that reviews new releases and records the last versions it looked at. It pushes a branch and sends a notification, but never opens a pull request, so a person still decides what changes.
 
-%% TODO: Confirm how the monitoring is set up and whether you want this much detail. The release notes only say "Vale upstream monitoring" (PR #142); this section comes from `.claude/notes/upstream-watch.md` in the project. %%
+The monitoring itself changes nothing in how the extension behaves. The aim is that support for new Vale releases arrives sooner. The first recorded review covered Vale 3.27.0 to 3.29.0 and found that most changes needed no extension work, because the `vale` binary handles them.
 
-## What it means for you
+### Typst and Markdoc support
 
-You shouldn't see any difference in the extension from this change. The aim is that support for new Vale releases arrives sooner. The first recorded review covered Vale 3.27.0 to 3.29.0 and found that most changes needed no extension work, because the `vale` binary handles them.
+This release adds `typst` and `markdoc` to the default list for the `vale.startOnLanguages` setting, so opening a Typst or Markdoc file starts Vale, even in a workspace without a Vale config file. Vale 3.29.0 added support for both formats, so make sure your `vale` binary is up to date.
 
-%% TODO: The project notes say `typst` and `markdoc` were added to the `vale.startOnLanguages` default, but the release notes don't list it and I couldn't confirm it shipped in 1.6.0. Check, and add a line here if it did. %%
+If you've customised `vale.startOnLanguages`, your list replaces the default, so add the two language IDs yourself.
 
 ## Try it
 
