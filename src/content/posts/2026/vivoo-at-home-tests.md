@@ -7,7 +7,7 @@ categories:
 tags:
   - Health
   - Devices
-  - Review
+  - Reviews
   - Vivoo
 summary: >-
   Vivoo makes at-home urine test strips that you scan with a phone app. I tried two to see what they can tell you if you hate needles, and how to get a usable scan.
@@ -21,7 +21,7 @@ image: /articles/vivoo-chinchilla.png
 
 I'm vegetarian, and a few years ago I found out I have a B12 deficiency. I should keep an eye on it, alongside many other health factors as I get older, but the problem is that I have a bad fear of needles, so regular blood tests are hard for me.
 
-I met the [Vivoo](https://www.vivoo.io/)] team at IFA in Berlin this year (I wrote about the [rest of the show](/blog/2026/ifa-2026) too). Their tests let me look at a few metrics without a needle, which is why I wanted to try them.
+I met the [Vivoo](https://www.vivoo.io/) team at IFA in Berlin this year (I wrote about the [rest of the show](/blog/2026/ifa-2026) too). Their tests let me look at a few metrics without a needle, which is why I wanted to try them.
 
 ## What's in the box
 

@@ -4,6 +4,22 @@ Design and file map: see "Done: podcast Q&A merged into episode pages" in `.clau
 
 ## To do
 
+0. **Luca Belli (Hidden Influences) Q&A written straight into the stub** (2026-11-14), no source post. Needs the specific Manning book URL (the body links manning.com generically) and, if a YouTube video exists, its ID in `src/data/video-matching-ignore.json`.
+
+0b. **Enclave Q&A written straight into the stub** (2026-11-14), no source post. Only Tal appears (Yanir's recording was lost). If a YouTube video exists, add its ID to `src/data/video-matching-ignore.json`.
+
+0c. **Daniel Gräfe (Timing/CoTypist) Q&A written straight into the stub** (2026-11-14), from a MacWhisper transcript with many ASR errors (checked names/terms by hand). Video `4J1HKrfnt1A` is already in the ignore list. Check the in-body link to the CoTypist review post resolves.
+
+0d. **Ricardo Noriega / Doug Smith (video generation, vLLM Omni) Q&A written straight into the stub** (2026-11-14), from a MacWhisper transcript; speakers attributed by topic (Doug = vLLM CI/LTX-2 experiments, Ricardo = Kubernetes/OpenShift). The GitHub Gist from their talk is not linked yet. Video `7KwTYjCBvxs` added to the ignore list.
+
+0e. **Peter Staar (Docling) Q&A written straight into the stub** (2026-11-14), from a MacWhisper transcript. Check the Docling GitHub link and the "ISO-style standard" wording against the standard's release. Video `vRg6StHiMdI` added to the ignore list.
+
+0f. **Den Odell (Fast by Default) Q&A written straight into `den-odell.md`** (2026-11-14), from a transcript attached by Chris (no Descript project found). Needs the specific Manning book URL (only the go link is used) and, if a YouTube video exists, its ID in `src/data/video-matching-ignore.json`.
+
+0g. **Rita Barbosa (Guardian Labs) Q&A written straight into `ai-powered-protection-from-digital-fraud-with-guardian.md` (renamed from `guardian-proactive-...` to match the feed title)** (2026-11-15), from Descript project "Chris and Rita". The stub filename (`guardian-proactive-...`) differs from the feed title ("AI powered protection from digital fraud with Guardian"), so check the page resolves. No YouTube video found; if one exists add its ID to `src/data/video-matching-ignore.json`. Confirm guardianlabs.eu.
+
+0h. **OSS Summit Europe Q&A (Ana Jiménez Santamaría, Gabriele Columbro) written straight into `live-from-the-open-source-summit-ospos-in-the-age-of-agentic-ai-and-open-source-in-the-financial-sector.md`** (2026-12-03), from Descript project "1080p 23.98". Published; file renamed to the slugified feed title (until then the Q&A did not show). Audio only, so no video ID. Check: MCP primitives wording (transcript garbled), "agentgateway" (transcript "AM Gateway"), Gab's title (executive director per LF press release, "general manager" in the recording).
+
 1. **Migrate the remaining Q&A posts by hand.** Per post: `npm run merge-qa -- <post-file> <podcast-slug>`
    (dry run), then `npm run merge-qa:apply -- ...`. If the episode has a YouTube video, add its ID to
    `src/data/video-matching-ignore.json`. The stub filename must equal the slugified feed title.

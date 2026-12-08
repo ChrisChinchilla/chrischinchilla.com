@@ -164,15 +164,33 @@ One-off/manual scripts operating on `src/content/**` frontmatter, run by hand as
 not invoked by `npm run build` or CI:
 
 - `fix_frontmatter.py` — repairs YAML frontmatter missing a newline before the closing `---`
-- `normalize_tags.py` — normalizes tag casing/naming via a `TAG_MAPPING` table (acronyms
-  like AI/API/IDE, brand names like GitHub/macOS, title-cased topics)
+- `normalize_tags.py` — normalizes tags via the `TAG_GROUPS` (merge), `TAG_SPLITS` and
+  `TAG_DROP` tables; `--check` reports files needing changes; `--redirects-from <git-ref>`
+  records old tag → new tag in `src/data/tag-redirects.json`, which `src/utils/tag-redirects.ts`
+  turns into 301s in `_redirects` (plus US-spelling → British-spelling tag redirects). Tags are
+  British-spelt Title Case. Conventions and open items: `.claude/TAGS-FOLLOWUPS.md`. A tag
+  named `Tech`, `Writing`, `Music` or `Games` also sets the entry's site category.
+  Run Astro with `/opt/homebrew/opt/node@22/bin` first on `PATH` if the default Node is too old.
 - `scripts/add-summaries.mjs` — backfills `summary` frontmatter
+
+### Build-time feeds and search index
+
+`src/utils/youtube.ts` and `src/utils/podcast-feed.ts` fail a production build when a feed
+can't be read (via `src/utils/feed-failure.ts`), so Netlify keeps the last good deploy instead of
+publishing a site with no episode/video pages or video redirects. Set `ALLOW_EMPTY_FEEDS=1` to
+build offline. Site search loads `/search.json` (`src/pages/search.json.ts`) the first time it is
+opened; the index is no longer inlined into every page. Analytics (GA, Splitbee, Partytown) was
+removed because nothing configured it; re-add deliberately if wanted.
 
 ### Deployment
 
+`.nvmrc` pins the Node version Netlify builds with. Keep it: without it Netlify falls back to
+its default Node, which is older than Astro requires (`>=22.23.4`, mirrored in `package.json`
+`engines`), and the build fails there while passing locally.
+
 Netlify, building on push to `main` (`netlify.toml` — esbuild bundler, plus two path
 redirects). `netlify/functions/scheduled-deploy.js` is unrelated to normal deploys: a
-scheduled function (cron `0 0 * * 2,4,6`) that POSTs to a Netlify build hook URL, used to
+scheduled function (cron `0 0 * * 2,4,6`) that POSTs to the build hook URL in the `BUILD_HOOK_URL` env var, used to
 force periodic rebuilds independent of content pushes (e.g. so time-sensitive content like
 "current" client badges stay fresh).
 
@@ -232,7 +250,7 @@ Branch: `chrischinch/reorg`. Started at commit `5367b01e` "Start of design chang
 - `src/utils/content-categories.ts` — `SITE_CATEGORIES` = tech, writing, music, games. `CATEGORY_CONTENT_TYPES` maps each content collection (posts, books, podcasts, av, stories, games, clients, newsletters, music) to a content-type slug (blog, books, podcasts, videos, stories, games, clients, newsletters, music), each with a `listStyle` of `'grid'` or `'list'`.
 - `getEntryCategories()` derives an entry's site categories from its `categories`/`category`/`tags` frontmatter fields (matched via `cleanSlug` against the 4 `SITE_CATEGORIES` slugs), with hardcoded fallbacks: entries in the `games` collection always get `'games'`, entries in `music` always get `'music'`.
 - Dynamic route `src/pages/[category]/[contentType]/[...page].astro` renders paginated archives per category+content-type combo, built from `getCategoryContentTypes()`.
-- `Header.astro` / `HeaderNoLogo.astro` nav is built from `SITE_CATEGORIES` dropdown menus (via `getCategoryMenuLinks`). "About" (Contact/Community/Gear), "Support", "Events", "Newsletters" remain separate top-level items outside the category system.
+- `Header.astro` nav is built from `SITE_CATEGORIES` dropdown menus (via `getCategoryMenuLinks`). "About" (Contact/Community/Gear), "Support", "Events", "Newsletters" remain separate top-level items outside the category system.
 
 ### Done: grid layouts for books, music, games (2026-08-02)
 
@@ -468,6 +486,17 @@ from the old `/blog/...` URL, and deletes the post. It refuses a stub that alrea
   RSS until then), and using the Q&A date for sitemap `lastmod` on `/podcast/*`. `FAQPage` markup
   was skipped on purpose.
 
+### Done: video on podcast episode pages (2026-11-14)
+
+A podcast stub can set `youtubeId`: `PodcastLayout.astro` shows a "Watch the episode" click-to-load
+embed between the player and the Q&A, `PodcastEpisode` JSON-LD gets a `VideoObject`, and the content
+API/MCP (`videos`) and `llms-full.txt` list it. Because these videos are removed from the YouTube
+playlist, the old `/videos/<slug>-<id>` URL can't be rebuilt from a title, so the stub also holds a
+**temporary** `oldVideoPath`, which `src/pages/[redirectsFile].ts` turns into a `301!` to the episode
+(delete the field when the old URLs no longer matter). One command does it all:
+`npm run merge-qa:apply -- <post-file|-> <podcast-slug> --video <id> --video-path /videos/<slug>-<id>`
+(`-` = video only; also adds the ID to `video-matching-ignore.json`). Done for the Luca Belli episode.
+
 ### Done: home highlights, affiliate links, image audit (2026-11-05)
 
 - **Home "Highlights"** are items with `herotext` + `heroimage` frontmatter (any of posts, books,
@@ -475,6 +504,15 @@ from the old `/blog/...` URL, and deletes the post. It refuses a stub that alrea
   `src/utils/highlighted.ts`; there's no manual order. Current six: matching post, AI-features post,
   Ableton AI, transcription devices, music release, Building the Sustainable Web. The matching and
   Ableton posts use the default `blog-chinchilla.jpg` as `heroimage`; replace when real images exist.
+- **Standing rule for Highlights:** they must always contain (1) every event starting in the next
+  6 weeks, (2) the latest newsletter only (unflag the previous one by removing its `herotext` and
+  `heroimage`), (3) one throwback (a featured item older than 12 months), then (4) fill up to six
+  with the latest items. `scripts/check-highlights.mjs` (`npm run check:highlights`) checks this and
+  runs as `prebuild`, so it also runs on every Netlify build including the Tue/Thu/Sat scheduled ones.
+  It only warns in the build log (`--strict` exits 1); read the log or run it when publishing a
+  newsletter or event. Past events also get flagged. The throwback is picked by hand: none is
+  featured yet (2026-12-01), so the check warns until one is flagged. Selection is still manual
+  frontmatter, not automatic.
 - **Affiliate links:** swept content for unlinked mentions of `support.json` affiliate products and
   linked the first mention to `go.chrischinchilla.com/<slug>` (Setapp, Scrivener, Raycast), and swapped
   plain product URLs for the go links (Scrivener, Ulysses, Raycast). Left alone: existing
@@ -482,6 +520,8 @@ from the old `/blog/...` URL, and deletes the post. It refuses a stub that alrea
   specific Manning books/Raycast docs pages. Chris then asked for the Descript and Setapp (`setapp.sjv.io`)
   links to move to the go links too, so that's done. Amazon links for other products: Blue Yeti done,
   the rest tracked in `.claude/AMAZON-LINKS-AUDIT.md` (see "Amazon affiliate links" rules above).
+- **Build size audit:** findings and candidate fixes (image format, tag-page weight, inline SVGs) are in
+  `.claude/BUILD-SIZE-AUDIT.md`; nothing applied yet. Update it when you act on or re-measure them.
 - **Image audit:** `.claude/IMAGE-AUDIT.md` lists posts with no `image`, the default image, or a
   generic `*-chinchilla.*` illustration. Generated by a throwaway script, not committed.
 
@@ -512,6 +552,14 @@ from the old `/blog/...` URL, and deletes the post. It refuses a stub that alrea
    stale; those files no longer exist.
 2. **No redirects** from any old archive URLs to category-based URLs if those old routes are
    eventually removed.
+
+3. **Newsletter links vs. Raindrop cleanup (parked 2026-11-27).** `src/pages/newsletter/[id].astro`
+   fetches each issue's links live from Raindrop collection `45559645` at build, so deleting the
+   tagged bookmarks after publishing drops them from the issue on the next build. A first attempt
+   (since reverted, not committed) saved per-issue JSON snapshots to
+   `src/data/newsletter-links/<id>.json` via an npm script and had the page prefer them over the
+   live fetch. It worked but needed a manual step per issue, and existing issues had no
+   snapshots. Chris thinks there is a better approach; revisit the design from scratch.
 
 ### Next priorities
 
