@@ -15,6 +15,9 @@ tags:
   - FinTech
   - Security
 player_embed: 48b6c3d8-655f-4beb-b5dc-7b0a6e96d535
+heroimage: /src/assets/images/tech-lounge.png
+herotext: >-
+  Live from Open Source Summit Europe in Prague: OSPOs, MCP and AI protocols with the Linux Foundation, and AI governance in finance with FINOS.
 ---
 
 For this episode of the Tech Lounge, I spoke with two people at Open Source Summit Europe in Prague. Ana Jiménez Santamaría works at the Linux Foundation, where she is involved with the [TODO Group](https://todogroup.org) and the PyTorch Foundation, and is an ambassador for the Agentic AI Foundation. Gabriele "Gab" Columbro, a returning guest, is executive director of [FINOS](https://www.finos.org), the Fintech Open Source Foundation. This episode is sponsored by [Ulysses](https://go.chrischinchilla.com/ulysses), the Markdown editor for Mac and iOS. This is a condensed Q&A of our conversations.

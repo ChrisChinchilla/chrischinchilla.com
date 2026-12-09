@@ -501,18 +501,21 @@ playlist, the old `/videos/<slug>-<id>` URL can't be rebuilt from a title, so th
 
 - **Home "Highlights"** are items with `herotext` + `heroimage` frontmatter (any of posts, books,
   events, podcasts, newsletters, stories, music, games), sorted newest first by
-  `src/utils/highlighted.ts`; there's no manual order. Current six: matching post, AI-features post,
-  Ableton AI, transcription devices, music release, Building the Sustainable Web. The matching and
-  Ableton posts use the default `blog-chinchilla.jpg` as `heroimage`; replace when real images exist.
+  `src/utils/highlighted.ts`; there's no manual order. Current nine (2026-12-09): Mrs Claus Must
+  Die event, OSS Summit podcast, newsletter 271126, AI music composer post, In a Flash IV, Antony &
+  Cleopatra music release, Karaoke Vampire, Building the Sustainable Web, and the Apple Shortcuts +
+  Obsidian throwback.
 - **Standing rule for Highlights:** they must always contain (1) every event starting in the next
   6 weeks, (2) the latest newsletter only (unflag the previous one by removing its `herotext` and
   `heroimage`), (3) one throwback (a featured item older than 12 months), then (4) fill up to six
   with the latest items. `scripts/check-highlights.mjs` (`npm run check:highlights`) checks this and
   runs as `prebuild`, so it also runs on every Netlify build including the Tue/Thu/Sat scheduled ones.
   It only warns in the build log (`--strict` exits 1); read the log or run it when publishing a
-  newsletter or event. Past events also get flagged. The throwback is picked by hand: none is
-  featured yet (2026-12-01), so the check warns until one is flagged. Selection is still manual
-  frontmatter, not automatic.
+  newsletter or event. Past events also get flagged. The throwback is picked by hand (2026-12-09:
+  `posts/2023/apple-shortcuts-obsidian.md`; an earlier off-site DZone throwback was removed by
+  Chris, so prefer posts with their own page). Selection is still manual frontmatter, not
+  automatic. The `update-highlights` skill (`.claude/skills/update-highlights/SKILL.md`) has
+  the full procedure.
 - **Affiliate links:** swept content for unlinked mentions of `support.json` affiliate products and
   linked the first mention to `go.chrischinchilla.com/<slug>` (Setapp, Scrivener, Raycast), and swapped
   plain product URLs for the go links (Scrivener, Ulysses, Raycast). Left alone: existing
