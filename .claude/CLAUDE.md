@@ -547,6 +547,17 @@ playlist, the old `/videos/<slug>-<id>` URL can't be rebuilt from a title, so th
 
 `src/content/posts/2026/vivoo-at-home-tests.md`, written from the Descript transcript of the unpublished video `bzWRfmM-f9c` (set as `youtubeId`; the schema field is `youtubeId`, not `youtube`). Vivoo is not in `support.json`, so there is no go link. The Amazon link reuses the tagged one already in `ifa-2026.md` (ASIN `B088TVK9S1`) and carries a `%% TODO %%` to confirm it is the general test kit. Open items are `%% TODO %%` comments in the post (supplier disclosure) plus no `image`/`heroimage` yet and a placeholder `publishDate`. Posts have no draft flag, so it publishes if pushed as-is.
 
+### Done: newsletter links live in the issue files (2026-12-11)
+
+`/newsletter/<id>` no longer fetches from Raindrop at build. `npm run newsletter-links -- <id>`
+(or `--all`; `scripts/newsletter-links.mjs`, `--self-check`) appends the issue's bookmarks from
+collection `45559645` to `src/content/newsletters/<id>.md`, skipping URLs already there and
+bookmarks created after the issue's `date`. Run it while drafting (skill:
+`.claude/skills/newsletter-links`). Delete bookmarks in Raindrop only once
+the issue file is merged to `main` and deployed. The
+links now also appear in the content API, MCP and `llms-full.txt`. Cover images are hotlinked
+from where Raindrop pointed, not copied.
+
 ### Not done yet
 
 1. **Old standalone listing pages still exist in parallel** with the new dynamic route for
@@ -556,13 +567,9 @@ playlist, the old `/videos/<slug>-<id>` URL can't be rebuilt from a title, so th
 2. **No redirects** from any old archive URLs to category-based URLs if those old routes are
    eventually removed.
 
-3. **Newsletter links vs. Raindrop cleanup (parked 2026-11-27).** `src/pages/newsletter/[id].astro`
-   fetches each issue's links live from Raindrop collection `45559645` at build, so deleting the
-   tagged bookmarks after publishing drops them from the issue on the next build. A first attempt
-   (since reverted, not committed) saved per-issue JSON snapshots to
-   `src/data/newsletter-links/<id>.json` via an npm script and had the page prefer them over the
-   live fetch. It worked but needed a manual step per issue, and existing issues had no
-   snapshots. Chris thinks there is a better approach; revisit the design from scratch.
+3. **Newsletter issues with no links (parked 2026-12-11).** `130325`, `190225` and `310726` returned
+   no bookmarks from Raindrop during the backfill, so their pages have no link list. Not checked
+   whether they ever had one. No solution yet.
 
 ### Next priorities
 
