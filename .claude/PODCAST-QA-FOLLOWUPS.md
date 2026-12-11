@@ -20,6 +20,8 @@ Design and file map: see "Done: podcast Q&A merged into episode pages" in `.clau
 
 0h. **OSS Summit Europe Q&A (Ana Jiménez Santamaría, Gabriele Columbro) written straight into `live-from-the-open-source-summit-ospos-in-the-age-of-agentic-ai-and-open-source-in-the-financial-sector.md`** (2026-12-03), from Descript project "1080p 23.98". Published; file renamed to the slugified feed title (until then the Q&A did not show). Audio only, so no video ID. Check: MCP primitives wording (transcript garbled), "agentgateway" (transcript "AM Gateway"), Gab's title (executive director per LF press release, "general manager" in the recording).
 
+0i. **Mike McQuaid (OSS Resistance) Q&A written straight into the stub** (2026-12-11), from an attached transcript. Video `KcZ91eVmPxQ` added to the ignore list, with `oldVideoPath`. Check the ossresistance.com link.
+
 1. **Migrate the remaining Q&A posts by hand.** Per post: `npm run merge-qa -- <post-file> <podcast-slug>`
    (dry run), then `npm run merge-qa:apply -- ...`. If the episode has a YouTube video, add its ID to
    `src/data/video-matching-ignore.json`. The stub filename must equal the slugified feed title.
