@@ -547,6 +547,10 @@ playlist, the old `/videos/<slug>-<id>` URL can't be rebuilt from a title, so th
 
 `src/content/posts/2026/vivoo-at-home-tests.md`, written from the Descript transcript of the unpublished video `bzWRfmM-f9c` (set as `youtubeId`; the schema field is `youtubeId`, not `youtube`). Vivoo is not in `support.json`, so there is no go link. The Amazon link reuses the tagged one already in `ifa-2026.md` (ASIN `B088TVK9S1`) and carries a `%% TODO %%` to confirm it is the general test kit. Open items are `%% TODO %%` comments in the post (supplier disclosure) plus no `image`/`heroimage` yet and a placeholder `publishDate`. Posts have no draft flag, so it publishes if pushed as-is.
 
+### Done: Parachute Backup draft post from video (2026-12-11)
+
+`src/content/posts/2026/parachute-backup-icloud.md`, written from the YouTube auto-captions of `GHz75jmPrGk` (set as `youtubeId`, with `src/data/videos/GHz75jmPrGk.json` and `.transcript.md`, `transcriptSource: auto-generated`, raw captions including the "Christian Chiller" name errors). Parachute, Backblaze and Time Machine are not in `support.json`, so there are no go links. Fact-checked against parachuteapps.com, the App Store listings and Backblaze/Apple docs (price, Optimize Storage, mirror mode, iOS 26.5 caveat added). Open item is a `%% TODO %%` to check Backblaze really backs up Chris's iCloud Drive files, plus `image` points to a placeholder (`/articles/parachute-backup-chinchilla.png`) that does not exist yet and a provisional `publishDate`. Posts have no draft flag, so it publishes if pushed as-is. Prettier could not run from the sandbox VM (macOS native binding), so run `npm run format:check` locally.
+
 ### Done: newsletter links live in the issue files (2026-12-11)
 
 `/newsletter/<id>` no longer fetches from Raindrop at build. `npm run newsletter-links -- <id>`
