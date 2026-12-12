@@ -167,6 +167,51 @@
     "affiliate_link": "https://go.chrischinchilla.com/keychron"
   },
   {
+    "slug": "poko",
+    "title": "Turn your docs and decks into motion videos",
+    "cta": "Try Poko Motion",
+    "section": "affiliate",
+    "image": "affiliate/poko.png",
+    "description": "Poko Motion is a desktop AI video generator that turns repositories, PDFs, slide decks, and web pages into on-brand motion videos, with chat-based editing and a full timeline editor.",
+    "affiliate_link": "https://go.chrischinchilla.com/poko"
+  },
+  {
+    "slug": "documentationai",
+    "title": "Build and update product documentation with AI",
+    "cta": "Try Documentation.AI",
+    "section": "affiliate",
+    "image": "affiliate/documentationai.png",
+    "description": "Documentation.AI is a docs platform with an AI agent that drafts and updates content from your dev and support tools, plus an assistant that gives readers cited answers.",
+    "affiliate_link": "https://go.chrischinchilla.com/documentationai"
+  },
+  {
+    "slug": "openmusicai",
+    "title": "Generate full songs from a text prompt",
+    "cta": "Try OpenMusic AI",
+    "section": "affiliate",
+    "image": "affiliate/openmusicai.png",
+    "description": "OpenMusic AI generates royalty-free songs, lyrics and covers from text prompts, with tools for vocal removal, stem splitting, audio-to-MIDI and BPM and key detection.",
+    "affiliate_link": "https://go.chrischinchilla.com/openmusicai"
+  },
+  {
+    "slug": "musiccreator",
+    "title": "Making it easier to be a music creator",
+    "cta": "Try MusicCreator",
+    "section": "affiliate",
+    "image": "affiliate/musiccreator.png",
+    "description": "MusicCreator.ai creates royalty-free songs from text prompts, lyrics or photos, and includes a MIDI editor, stem splitter, vocal remover and lofi converter.",
+    "affiliate_link": "https://go.chrischinchilla.com/musiccreator"
+  },
+  {
+    "slug": "eurekamind",
+    "title": "A pocket AI voice recorder",
+    "cta": "Get EurekaMind 2.0",
+    "section": "affiliate",
+    "image": "affiliate/eurekamind.svg",
+    "description": "EurekaMind 2.0 from NoteGPT is a pocket-sized recorder with a physical record button, AI transcription and summaries in 138 languages, speaker identification and 64GB of storage.",
+    "affiliate_link": "https://go.chrischinchilla.com/eurekamind"
+  },
+  {
     "slug": "ko-fi",
     "name": "Support me on Ko-fi",
     "section": "core",
