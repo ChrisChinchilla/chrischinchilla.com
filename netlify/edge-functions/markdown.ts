@@ -57,5 +57,5 @@ export const config = {
   // Assets, the API, the MCP server and anything with a file extension (including the .md files
   // fetched above, so this never calls itself).
   excludedPath: ['/_astro/*', '/api/*', '/mcp', '/*.*'],
-  method: ['GET', 'HEAD'],
+  method: ['GET'], // Netlify's manifest rejects HEAD
 };
