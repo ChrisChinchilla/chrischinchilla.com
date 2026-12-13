@@ -198,7 +198,7 @@ export const getPodcastEpisodeEntries = async (): Promise<ArchiveEntry[]> => {
       ...episode,
       id,
       collection: 'podcast-feed',
-      ...(qa ? { body: qa.body } : {}),
+      ...(qa ? { body: qa.body, rendered: qa.rendered } : {}),
       data: {
         title,
         publishDate: episode.pubDate,

@@ -6,3 +6,24 @@
 
 /llms-full.txt
   Content-Type: text/markdown; charset=utf-8
+
+# Markdown versions of pages (src/utils/markdown-pages.ts) duplicate the HTML: keep them out of
+# search indexes.
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+
+/*/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+
+# Agent Skills discovery (src/utils/agent-skills.ts): open to browser-based agents, and advertised
+# on every response.
+/.well-known/agent-skills/*
+  Access-Control-Allow-Origin: *
+
+/.well-known/agent-skills/index.json
+  Content-Type: application/json; charset=utf-8
+
+/*
+  Link: </.well-known/agent-skills/index.json>; rel="agent-skills"; type="application/json"

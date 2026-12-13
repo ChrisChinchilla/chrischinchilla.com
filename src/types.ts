@@ -38,6 +38,10 @@ export type MetaSEO = {
   openGraph?: OpenGraphMeta;
   publication_url?: string;
   image?: string | { src: string };
+  /** Entry IDs on this page, or tag names on the tag index. */
+  listingKeys?: string[];
+  /** ISO date the page last changed, for pages with no dated content to derive it from. */
+  modifiedTime?: string;
 };
 
 export interface Post {

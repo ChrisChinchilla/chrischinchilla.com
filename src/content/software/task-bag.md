@@ -14,6 +14,7 @@ project_url: https://apps.apple.com/app/id6760943278
 tags:
   - Trello
   - Software
+modifiedDate: 2026-11-08
 ---
 
 Task Bag is a native macOS app for people managing tasks across Trello, GitHub, Asana, and Linear. It brings those tasks into one place, with search, filtering, sorting, and task details, and is available on the [Mac App Store](https://apps.apple.com/app/id6760943278).

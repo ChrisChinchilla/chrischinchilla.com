@@ -41,7 +41,10 @@ function loadDates(dir: string, dateField: string): Map<string, string> {
         const id = entryRelative.replace(/\.(md|mdx)$/, '');
         try {
           const { data } = matter(fs.readFileSync(entryPath, 'utf-8'));
-          const normalized = getContentDates({ date: dateField === 'modifiedDate' ? undefined : data[dateField], modifiedDate: data.modifiedDate });
+          const normalized = getContentDates({
+            date: dateField === 'modifiedDate' ? undefined : data[dateField],
+            modifiedDate: data.modifiedDate,
+          });
           const lastmod = normalized.modifiedDate ?? normalized.publishedDate;
           if (lastmod) dates.set(id, new Date(lastmod).toISOString());
         } catch {
@@ -68,6 +71,24 @@ function applyLastmod(item: any, pathname: string) {
   const id = pathname.slice(section.prefix.length).replace(/\/$/, '');
   const lastmod = section.dates.get(id);
   if (lastmod) item.lastmod = lastmod;
+}
+
+// Only pages that are canonical on this site belong in the sitemap. Syndicated posts
+// (`publication_url`) set their canonical to the original publication, so they're left out.
+// Read from the built HTML (what search engines see): the sitemap is generated after the pages
+// are written, and slugified ids (e.g. `crate.io` → `crateio`) make a frontmatter lookup unreliable.
+const DIST = path.resolve(process.cwd(), 'dist');
+
+export function isCanonicalHere(url: string): boolean {
+  const page = new URL(url);
+  let html: string;
+  try {
+    html = fs.readFileSync(path.join(DIST, decodeURIComponent(page.pathname), 'index.html'), 'utf-8');
+  } catch {
+    return true;
+  }
+  const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
+  return !canonical || new URL(canonical, page).host === page.host;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -13,7 +13,7 @@ import { remarkReadingTime } from './src/utils/frontmatter.mjs';
 import { remarkR2Images } from './src/utils/remark-r2-images.mjs';
 import { remarkYouTube } from './src/utils/remark-youtube.mjs';
 import { rehypeSponsorSlot } from './src/utils/rehype-sponsor-slot.mjs';
-import { customizeSitemapItem } from './src/utils/sitemap';
+import { customizeSitemapItem, isCanonicalHere } from './src/utils/sitemap';
 import { SITE } from './src/config.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -65,6 +65,7 @@ export default defineConfig({
     }),
 
     sitemap({
+      filter: isCanonicalHere,
       serialize: customizeSitemapItem,
     }),
 

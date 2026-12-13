@@ -6,6 +6,7 @@ affiliate_url: https://amzn.to/4e2i3jw
 current: true
 tags:
   - Camera Setup
+modifiedDate: 2026-08-25
 ---
 
 Almost immediately with my [Lumix G7](/gear/panasonic-lumix-g) I realised I needed what's called a "dummy battery" so you can plug the camera into power instead of running it on battery. What you need depends on the camera, [but this is one for my G7](https://amzn.to/4e2i3jw).

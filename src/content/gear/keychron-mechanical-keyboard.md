@@ -5,6 +5,7 @@ image: 'https://upload.wikimedia.org/wikipedia/commons/a/aa/Keychron_K4_mechanic
 affiliate_url: https://go.chrischinchilla.com/keychron
 tags:
   - Desk and Streaming Setup
+modifiedDate: 2026-08-25
 ---
 
 I have had several [Keychron](https://go.chrischinchilla.com/keychron) mechanical keyboards over the years, at the monet I am using a K8 in the studio, and a K2 in my home office.

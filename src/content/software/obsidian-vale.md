@@ -16,6 +16,7 @@ tags:
   - Vale
   - Obsidian
   - Software
+modifiedDate: 2026-11-08
 ---
 
 [Obsidian Vale](https://github.com/ChrisChinchilla/obsidian-vale) is a [Vale](https://vale.sh) client for [Obsidian](https://obsidian.md), bringing configurable, offline-first inline style and grammar checking directly into the Obsidian editor.

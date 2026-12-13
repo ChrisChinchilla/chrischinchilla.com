@@ -18,6 +18,7 @@ tags:
   - Vale
   - VS Code
   - Software
+modifiedDate: 2026-11-08
 ---
 
 [Vale VSCode](https://marketplace.visualstudio.com/items?itemName=ChrisChinchilla.vale-vscode) is a Visual Studio Code extension for the [Vale](https://vale.sh) CLI, the prose linter I use for most of my technical writing and editing work. It provides customizable spelling, style, and grammar checking for Markdown, AsciiDoc, reStructuredText, HTML, and DITA, surfacing Vale's checks as inline diagnostics while you write instead of requiring a separate terminal run.

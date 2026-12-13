@@ -1,6 +1,8 @@
 ---
 title: 'CV and resume'
 layout: '~/layouts/MarkdownLayout.astro'
+modifiedDate: 2026-07-24
+hideUpdated: true
 ---
 
 ## Books

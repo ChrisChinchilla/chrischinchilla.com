@@ -5,6 +5,9 @@ import { SITE } from '~/config.mjs';
 import type { MetaSEO } from '~/types';
 import { getCanonical, getAsset } from '~/utils/permalinks';
 import { getRelativeUrlByFilePath } from '~/utils/directories';
+import { getMarkdownPages } from '~/utils/markdown-pages';
+import { markdownPath } from '~/utils/markdown-listing';
+import { getListingModifiedDate } from '~/utils/page-dates';
 
 import Fonts from '~/components/common/Fonts.astro';
 
@@ -25,6 +28,9 @@ const defaultImage = SITE.defaultImage
 // Optional setting that config.mjs doesn't define yet.
 const { googleSiteVerificationId } = SITE as typeof SITE & { googleSiteVerificationId?: string };
 const canonicalURL = String(Astro.props.publication_url || getCanonical(String(Astro.url.pathname)));
+// The page's Markdown version (src/utils/markdown-pages.ts), when it has one.
+const pagePath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const markdownUrl = (await getMarkdownPages()).has(pagePath) ? markdownPath(pagePath) : undefined;
 const {
   title = SITE.name,
   description = SITE.description,
@@ -63,6 +69,13 @@ const openGraph = {
   site_name: SITE.name,
   ...Astro.props.openGraph,
 };
+
+// Every page states when it last changed. Articles do it with article:modified_time (set by their
+// layout); every other page gets JSON-LD dateModified: an explicit `modifiedTime`, else the newest
+// date among the entries it lists or its own entry's date (src/utils/page-dates.ts).
+const pageModified = openGraph.article?.modifiedTime
+  ? undefined
+  : (Astro.props.modifiedTime ?? (await getListingModifiedDate(pagePath, Astro.props.listingKeys)));
 
 const robots = `${noindex ? 'noindex' : 'index'},${nofollow ? 'nofollow' : 'follow'}`;
 const renderedTitle = dontUseTitleTemplate ? title : `${title} — ${SITE.name}`;
@@ -126,3 +139,18 @@ const renderedTitle = dontUseTitleTemplate ? title : `${title} — ${SITE.name}`
 <link rel="sitemap" href={getAsset('/sitemap-index.xml')} />
 <link rel="describedby" href={getAsset('/llms.txt')} type="text/markdown" title="LLM content index" />
 <link rel="describedby" href={getAsset('/llms-full.txt')} type="text/markdown" title="Full LLM-readable site content" />
+{markdownUrl && <link rel="alternate" href={markdownUrl} type="text/markdown" title="This page as Markdown" />}
+{
+  pageModified && (
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        url: String(canonical),
+        name: title,
+        dateModified: pageModified,
+      })}
+    />
+  )
+}

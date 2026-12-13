@@ -1,16 +1,25 @@
+import { escapeMarkdownLabel } from '~/utils/markdown-listing';
 import { getContentDates, type ContentDates } from '~/utils/content-dates';
 import { getCollection } from 'astro:content';
 import { SITE } from '~/config.mjs';
+import { byDate, getContentApiData } from '~/utils/content-api';
+import { STATIC_PAGES, getMarkdownPages } from '~/utils/markdown-pages';
 
 const origin = SITE.origin;
 
-// Static, non-collection pages (no shared frontmatter schema), listed by hand.
 const staticPages = [
-  { title: 'CV and resume', path: '/cv', summary: 'Work history, publications, talks, and community involvement.' },
-  { title: 'Community and volunteering', path: '/community', summary: 'Communities and volunteering efforts Chris organises or contributes to.' },
-  { title: 'Work with me', path: '/contact', summary: 'Services offered (writing, editing, video/audio production, workshops) and how to get in touch.' },
+  {
+    title: 'Home',
+    path: '/',
+    summary: 'Highlights: the latest and featured writing, music, podcasts, events and games.',
+  },
+  ...STATIC_PAGES,
   { title: 'Courses', path: '/courses', summary: 'Video courses Chris has produced or contributed to.' },
-  { title: 'Use this site with AI', path: '/ai', summary: 'How to connect to the MCP server, WebMCP tools, JSON API, and llms.txt.' },
+  {
+    title: 'Support my work',
+    path: '/support',
+    summary: 'Ways to support Chris, plus the tools and services he recommends.',
+  },
 ];
 
 function entryUrl(localPath: string, publicationUrl?: string): string {
@@ -20,11 +29,11 @@ function entryUrl(localPath: string, publicationUrl?: string): string {
 function formatLink(title: string, url: string, summary?: string, data: ContentDates = {}): string {
   const desc = summary ? ` — ${summary.replace(/\n/g, ' ').trim()}` : '';
   const { modifiedDate } = getContentDates(data);
-  return `- [${title}](${url})${desc}${modifiedDate ? ` (updated ${modifiedDate})` : ''}`;
+  return `- [${escapeMarkdownLabel(title)}](${url})${desc}${modifiedDate ? ` (updated ${modifiedDate})` : ''}`;
 }
 
 export const GET = async () => {
-  const [posts, stories, newsletters, books, music, av, gear, software, podcasts, games, events, clients] = await Promise.all([
+  const [posts, stories, newsletters, books, music, av, gear, software, games, events, clients] = await Promise.all([
     getCollection('posts'),
     getCollection('stories'),
     getCollection('newsletters'),
@@ -33,47 +42,44 @@ export const GET = async () => {
     getCollection('av'),
     getCollection('gear'),
     getCollection('software'),
-    getCollection('podcasts'),
     getCollection('games'),
     getCollection('events'),
     getCollection('clients'),
   ]);
 
-  const sortedPosts = posts
-    .sort((a, b) => new Date(b.data.publishDate).valueOf() - new Date(a.data.publishDate).valueOf());
+  const sortedPosts = posts.sort(
+    (a, b) => new Date(b.data.publishDate).valueOf() - new Date(a.data.publishDate).valueOf()
+  );
 
-  const sortedStories = stories
-    .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
+  const sortedStories = stories.sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
 
-  const sortedNewsletters = newsletters
-    .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
+  const sortedNewsletters = newsletters.sort(
+    (a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf()
+  );
 
-  const sortedBooks = books
-    .sort((a, b) => new Date(b.data.publish_date).valueOf() - new Date(a.data.publish_date).valueOf());
+  const sortedBooks = books.sort(
+    (a, b) => new Date(b.data.publish_date).valueOf() - new Date(a.data.publish_date).valueOf()
+  );
 
-  const sortedMusic = music
-    .sort((a, b) => new Date(b.data.release_date).valueOf() - new Date(a.data.release_date).valueOf());
+  const sortedMusic = music.sort(
+    (a, b) => new Date(b.data.release_date).valueOf() - new Date(a.data.release_date).valueOf()
+  );
 
-  const sortedAv = av
-    .sort((a, b) => new Date(b.data.publish_date).valueOf() - new Date(a.data.publish_date).valueOf());
+  const sortedAv = av.sort((a, b) => new Date(b.data.publish_date).valueOf() - new Date(a.data.publish_date).valueOf());
 
-  const sortedGear = gear
-    .sort((a, b) => a.data.title.localeCompare(b.data.title));
+  const sortedGear = gear.sort((a, b) => a.data.title.localeCompare(b.data.title));
 
-  const sortedSoftware = software
-    .sort((a, b) => a.data.title.localeCompare(b.data.title));
+  const sortedSoftware = software.sort((a, b) => a.data.title.localeCompare(b.data.title));
 
-  const sortedPodcasts = podcasts
-    .sort((a, b) => (a.data.title ?? '').localeCompare(b.data.title ?? ''));
+  const sortedGames = games.sort(
+    (a, b) => new Date(b.data.publish_date ?? 0).valueOf() - new Date(a.data.publish_date ?? 0).valueOf()
+  );
 
-  const sortedGames = games
-    .sort((a, b) => new Date(b.data.publish_date ?? 0).valueOf() - new Date(a.data.publish_date ?? 0).valueOf());
+  const sortedEvents = events.sort(
+    (a, b) => new Date(b.data.start_date).valueOf() - new Date(a.data.start_date).valueOf()
+  );
 
-  const sortedEvents = events
-    .sort((a, b) => new Date(b.data.start_date).valueOf() - new Date(a.data.start_date).valueOf());
-
-  const sortedClients = clients
-    .sort((a, b) => (b.data.end_date ?? 0) - (a.data.end_date ?? 0));
+  const sortedClients = clients.sort((a, b) => (b.data.end_date ?? 0) - (a.data.end_date ?? 0));
 
   const lines: string[] = [
     `# ${SITE.name}`,
@@ -84,6 +90,10 @@ export const GET = async () => {
     '',
     `> Structured access: remote MCP server at ${origin}/mcp (Streamable HTTP, read-only), JSON content API at ${origin}/api/content/index.json`,
     '',
+    `> Markdown: content pages, sections, categories, CV, community, contact and AI pages have Markdown versions at their URLs plus \`.md\` (home: ${origin}/index.md), also available with \`Accept: text/markdown\`. Listing pages also have their own llms.txt, e.g. ${origin}/blog/llms.txt or ${origin}/tech/llms.txt`,
+    '',
+    `> Agent Skills (task instructions for agents): ${origin}/.well-known/agent-skills/index.json`,
+    '',
   ];
 
   // About — static pages with no shared content collection schema
@@ -93,11 +103,27 @@ export const GET = async () => {
   }
   lines.push('');
 
+  // Sections: listing and category pages (pagination and tag pages are left out).
+  lines.push(
+    '## Sections',
+    '',
+    'Listing and category pages. Each also has a Markdown version (add `.md`) and its own llms.txt (add `/llms.txt`).',
+    ''
+  );
+  const listings = [...(await getMarkdownPages()).values()].filter((page) => page.listing);
+  for (const page of listings.sort((a, b) => a.path.localeCompare(b.path))) {
+    lines.push(`- [${escapeMarkdownLabel(page.title ?? page.path)}](${origin}${page.path})`);
+  }
+  lines.push('');
+
   // Blog Posts
   lines.push('## Blog Posts', '');
   for (const post of sortedPosts) {
     const url = entryUrl(`/blog/${post.id}`, post.data.publication_url);
-    const video = typeof post.data.youtubeId === 'string' ? ` Video version: https://www.youtube.com/watch?v=${post.data.youtubeId}` : '';
+    const video =
+      typeof post.data.youtubeId === 'string'
+        ? ` Video version: https://www.youtube.com/watch?v=${post.data.youtubeId}`
+        : '';
     lines.push(formatLink(post.data.title, url, `${post.data.summary ?? ''}${video}`.trim() || undefined, post.data));
   }
   lines.push('');
@@ -118,19 +144,24 @@ export const GET = async () => {
   }
   lines.push('');
 
-  // Podcasts
-  lines.push('## Podcasts', '');
-  for (const podcast of sortedPodcasts) {
-    const url = entryUrl(`/podcast/${podcast.id}`, podcast.data.publication_url);
-    lines.push(formatLink(podcast.data.title ?? podcast.id, url, podcast.data.summary ?? podcast.data.description));
-  }
-  lines.push('');
+  // Podcasts and videos come from the live feeds (via the content API), so the list matches the
+  // episode and video pages that exist. Videos that have an article are listed with the article.
+  const { details } = await getContentApiData();
+  const feedSection = (heading: string, type: string) => {
+    lines.push(heading, '');
+    for (const item of [...(details.get(type) ?? [])].sort(byDate)) {
+      if (!item.url.startsWith(type === 'podcasts' ? '/podcast/' : '/videos/')) continue;
+      lines.push(formatLink(item.title, `${origin}${item.url}`, item.summary, item));
+    }
+    lines.push('');
+  };
+  feedSection('## Podcasts', 'podcasts');
+  feedSection('## Videos', 'videos');
 
   // Books
   lines.push('## Books', '');
   for (const book of sortedBooks) {
-    const externalUrl = book.data.publication_url ?? book.data.store_urls?.[0]?.url;
-    const url = entryUrl(`/books/${book.id}`, externalUrl);
+    const url = entryUrl(`/books/${book.id}`, book.data.publication_url);
     lines.push(formatLink(book.data.title, url, book.data.summary, book.data));
   }
   lines.push('');
@@ -138,8 +169,7 @@ export const GET = async () => {
   // Music
   lines.push('## Music', '');
   for (const release of sortedMusic) {
-    const externalUrl = release.data.store_urls?.[0]?.url ?? release.data.stream_urls?.[0]?.url;
-    const url = entryUrl(`/music/${release.id}`, externalUrl);
+    const url = `${origin}/music/${release.id}`;
     lines.push(formatLink(release.data.title, url, release.data.summary, release.data));
   }
   lines.push('');
@@ -147,7 +177,7 @@ export const GET = async () => {
   // AV / Courses
   lines.push('## Video Courses & Audio/Visual', '');
   for (const item of sortedAv) {
-    const url = item.data.store_urls?.[0]?.url ?? `${origin}/videos/${item.id}`;
+    const url = item.data.store_urls?.[0]?.url ?? `${origin}/courses`;
     lines.push(formatLink(item.data.title, url, item.data.summary));
   }
   lines.push('');
@@ -164,7 +194,8 @@ export const GET = async () => {
   lines.push('## Events & Talks', '');
   for (const event of sortedEvents) {
     const url = event.data.pres_url ?? `${origin}/events`;
-    const label = event.data.type === 'speaking' ? ' (speaking)' : event.data.type === 'organizing' ? ' (organizing)' : '';
+    const label =
+      event.data.type === 'speaking' ? ' (speaking)' : event.data.type === 'organizing' ? ' (organizing)' : '';
     lines.push(formatLink(`${event.data.title ?? event.data.event}${label}`, url, event.data.summary));
   }
   lines.push('');

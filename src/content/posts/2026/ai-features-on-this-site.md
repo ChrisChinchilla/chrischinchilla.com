@@ -1,6 +1,8 @@
 ---
 title: 'Making this site easy for AI tools to use: MCP, WebMCP, and more'
 publishDate: 2026-10-18T00:00:00.000Z
+modifiedDate: 2026-12-13
+updateNote: Every content and listing page now has a Markdown version at its URL plus .md, also served for Accept text/markdown requests, and the site publishes Agent Skills.
 author: Chris Ward
 categories:
   - tech
@@ -12,7 +14,7 @@ tags:
   - Netlify
 image: articles/robot-reader.png
 summary: >-
-  I've added several ways for AI assistants and agents to read, search, and cite this site properly: a remote MCP server, in-browser WebMCP tools, a JSON content API, llms.txt, and an "Open with AI" menu on articles. Here's what each does and how to use them.
+  I've added several ways for AI assistants and agents to read, search, and cite this site properly: a remote MCP server, in-browser WebMCP tools, a JSON content API, Markdown versions of every page, Agent Skills, llms.txt, and an "Open with AI" menu on articles. Here's what each does and how to use them.
 heroimage: articles/robot-reader.png
 ---
 
@@ -26,7 +28,7 @@ If you find it useful, then [please consider finding a way to support my work](/
 
 In the bottom right of articles, books, stories, and other long-form pages, there's an "Open with AI" button. It can copy the page as Markdown (with the frontmatter), or open it in Claude, ChatGPT, or Gemini with a prompt to read and summarise it.
 
-The menu now has a "For AI agents" section too. It can copy the MCP server URL (more on that next), copy a prompt that tells an assistant which tools to use for the section you're reading, and link to the same page or section as JSON.
+The menu now has a "For AI agents" section too. It can copy the MCP server URL (more on that next), copy a prompt that tells an assistant which tools to use for the section you're reading, and link to the same page as Markdown, or to the page or section as JSON.
 
 ![The Open with AI menu expanded, showing the Copy as Markdown, Claude, ChatGPT and Gemini options, then a For AI agents group with Copy MCP server URL, a section prompt, JSON links and How to connect](../../../assets/images/articles/ai-open-with-menu.png)
 
@@ -61,6 +63,35 @@ It's an early draft and browser support is limited, so most people won't see any
 Rather than building the MCP server and the WebMCP tools separately, both read the same static JSON API, generated at build time from the site's content. It lists every content type (blog posts, books, stories, newsletters, music, games, events, and more) and has a full version of each entry, including the Markdown. You can use it directly: start at [`/api/content/index.json`](/api/content/index.json).
 
 The tool definitions are shared too, so a change to one shows up in both. The MCP server itself is a small Netlify Function that fetches the static JSON, so it never touches the content files directly and can only serve what was published.
+
+## Markdown versions of every page
+
+*Added in December 2026.*
+
+Every content page on the site now has a Markdown version at the same URL with `.md` on the end, for example [`/cv.md`](/cv.md). It starts with YAML frontmatter (title, canonical URL, dates, summary, tags) and then the text. Listing pages have one too, such as [`/blog.md`](/blog.md) or the [`/tech.md`](/tech.md) category page, and each section also has its own `llms.txt` file, like [`/blog/llms.txt`](/blog/llms.txt).
+
+You don't need to know the `.md` URL either. If a tool asks for a page with an `Accept: text/markdown` header, it gets the Markdown at the normal URL:
+
+```sh
+curl -H "Accept: text/markdown" https://chrischinchilla.com/cv
+```
+
+A small Netlify Edge Function sets `Vary: Accept` on page responses so caches can tell HTML and Markdown apart. It fetches the Markdown file only when requested and falls back to HTML if the file is unavailable. Each HTML page also links to its Markdown version in its `<head>`, and the "Copy as Markdown" button copies the same file, so what you copy and what an agent fetches are identical.
+
+## Agent Skills
+
+*Added in December 2026.*
+
+[Agent Skills](https://agentskills.io/) are short Markdown files that teach an agent how to do one task well. Rather than an agent reading pages until it works out how the site fits together, it loads the skill and follows it. The site lists its skills in an index at [`/.well-known/agent-skills/index.json`](/.well-known/agent-skills/index.json), which follows a [draft discovery convention](https://github.com/cloudflare/agent-skills-discovery-rfc), and every response points to that index in a `Link` header.
+
+There are four so far:
+
+- [`chris-chinchilla-content`](/.well-known/agent-skills/chris-chinchilla-content/SKILL.md) for finding, reading, and citing anything on the site, including which Markdown, llms.txt, or JSON URL to use and how to cite posts that were first published elsewhere.
+- [`work-with-chris-chinchilla`](/.well-known/agent-skills/work-with-chris-chinchilla/SKILL.md) for anyone weighing up whether to work with me. It points to my services, CV, clients, books, and talks, and to the booking link, and tells the agent not to make up contact details or rates.
+- [`chris-chinchilla-events`](/.well-known/agent-skills/chris-chinchilla-events/SKILL.md) for upcoming and past talks and events, including the calendar feed.
+- [`chris-chinchilla-mcp`](/.well-known/agent-skills/chris-chinchilla-mcp/SKILL.md) for connecting to the MCP server and picking the right tool.
+
+The index includes a SHA-256 digest of each file, generated at build time from the published file, so a client can check that what it downloaded is what the index lists. Like WebMCP, this is an early convention, so treat it as a low-cost experiment.
 
 ## The older, simpler components
 

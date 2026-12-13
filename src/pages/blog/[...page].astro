@@ -21,6 +21,7 @@ export const getStaticPaths = (async ({ paginate }) => {
 const { page } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>;
 
 const meta = {
+  listingKeys: page.data.map((entry) => entry.id),
   title: 'Blog',
   description:
     'Most of my blog posts dating back to 2002. Some written here, some written elsewhere and aggregated here.',

@@ -15,8 +15,16 @@ while living here so all project knowledge stays consolidated in one syncable pl
 - `npm run lint` / `npm run lint:fix` — ESLint over all files (no extension filter)
 - `npm run format` / `npm run format:check` — Prettier (has `prettier-plugin-astro`)
 
-There is no test suite/framework in this repo (no test script, no Jest/Vitest/Playwright
-dependency) — `npm run check` and lint are the only correctness gates.
+TypeScript is held at `^6.0.3` on purpose: `astro check` (`@astrojs/check`, peer `^5 || ^6`)
+and typescript-eslint (peer `<6.1.0`) both refuse to run on TypeScript 7. An upgrade to 7 in
+`71596b69` (2026-12-09) broke both until it was reverted on 2026-12-13. Check those peer ranges
+before upgrading again. `tsconfig.json` has no `baseUrl` (deprecated in 6, removed in 7); `paths`
+are relative (`./src/*`).
+
+There is no test framework or `npm test` script (no Jest/Vitest/Playwright). Besides `npm run
+check` and lint, `node --test scripts/markdown.test.mjs` (Node's built-in runner) covers the
+Markdown negotiation Edge Function, listing links and the Agent Skills index, and
+`node src/utils/html-to-markdown.check.ts` self-checks the HTML → Markdown converter.
 
 ## Git workflow
 
@@ -120,7 +128,10 @@ it if it should apply to the new/changed content:
   `llms.txt.ts` and a full-body dump (or metadata-only block, for collections with no
   useful body) in `llms-full.txt.ts`. Not every collection belongs here — data with no
   per-entry canonical URL (like `supportLinks`) doesn't serve the "content index" purpose
-  of the file; document the exclusion if you skip one.
+  of the file; document the exclusion if you skip one. Link each entry to its canonical URL:
+  the page on this site, or `publication_url` when that's its canonical (not a store/stream
+  link). Podcasts and videos in `llms.txt` come from the content API (live feeds), and its
+  "Sections" list comes from the Markdown registry's listing pages (`markdown-pages.ts`).
 - **`src/pages/rss.xml.ts`**: narrower in scope than llms.txt by design — only add a
   collection here if it's genuinely periodically-published content with a real date to
   sort by (not portfolio/reference data like clients/events/games, and not something whose
@@ -130,6 +141,16 @@ it if it should apply to the new/changed content:
   collection has short, human-authored slugs that could look like page numbers (numeric or
   short strings), double-check the pagination-detection regex doesn't misclassify them —
   this already bit the `/newsletter/<6-digit-date-code>` slugs once.
+  `isCanonicalHere` (the sitemap `filter`) drops any page whose built HTML has a canonical on
+  another host, i.e. syndicated (`publication_url`) entries; it needs no per-collection update.
+- **Last-modified date on every page**: articles publish `article:modified_time` and JSON-LD
+  `dateModified` from their dates; every other page gets a JSON-LD `WebPage` `dateModified` from
+  `MetaTags.astro`: an explicit `modifiedTime` in the page meta (only `/support`, set by hand),
+  else `src/utils/page-dates.ts` → `listing-dates.ts` (an entry's own date, or for listings,
+  categories, tag pages, pagination and home, the newest past entry date they list). Collections
+  without a publish date (gear, software, clients, about pages) rely on frontmatter
+  `modifiedDate`, so keep setting it on substantive edits there; a new collection with no date
+  field needs it too. A new top-level listing route may need a branch in `listing-dates.ts`.
 - **Updating / resurfacing existing content**: keep the URL and the original date; set
   `modifiedDate` (and a short `updateNote`) in frontmatter only for substantive edits — never
   for typo fixes. It flows to the byline, JSON-LD `dateModified`, sitemap `lastmod`,
@@ -137,6 +158,12 @@ it if it should apply to the new/changed content:
   should spread `updateFields` (top of `content.config.ts`) into its schema, pass
   `modifiedDate` into its `StructuredData`, and add a branch to `DATED_SECTIONS` in
   `src/utils/sitemap.ts`. RSS deliberately ignores it. See audit section 11.
+- **Markdown page versions** (`src/utils/markdown-pages.ts`): collections in the content API
+  `TYPES` get `.md` versions and listings automatically; a new static page goes in
+  `STATIC_PAGES`, and a new top-level listing outside the API types needs its own entry.
+- **Agent Skills** (`public/.well-known/agent-skills/*/SKILL.md`): a new content type or
+  section should be added to the slug lists in `chris-chinchilla-content` and
+  `chris-chinchilla-mcp`.
 - **`public/robots.txt`**: rarely needs touching, but should keep referencing both
   `llms.txt` and `llms-full.txt`.
 - **Breadcrumbs**: `MarkdownLayout.astro` renders `Home > <title>` by default and
@@ -538,8 +565,9 @@ playlist, the old `/videos/<slug>-<id>` URL can't be rebuilt from a title, so th
   there. All other pages using `MarkdownLayout` keep the block at the bottom.
 - **Markdown:** `src/utils/sponsor.ts` picks one random affiliate entry (the `core` entries are
   raw widget HTML, so they are skipped) as a Markdown line. It is appended to each post and story
-  in `llms-full.txt` and to the "Copy as Markdown" output (`AIShare`, via an `ai-sponsor-data` JSON
-  script). Random per build, so it changes on every deploy.
+  in `llms-full.txt`, and the `.md` page versions (which "Copy as Markdown" now fetches) place it
+  where the HTML page shows the block: at the slot marker, or at the end for other
+  `MarkdownLayout` types. Random per build, so it changes on every deploy.
 - **Follow-up (not done):** audit sponsor placement across all content types (books, music, gear,
   podcasts, newsletters, etc.) and decide where each belongs.
 
@@ -562,6 +590,63 @@ the issue file is merged to `main` and deployed. The
 links now also appear in the content API, MCP and `llms-full.txt`. Cover images are hotlinked
 from where Raindrop pointed, not copied.
 
+### Done: Markdown versions of pages (2026-12-13)
+
+Add `.md` to a content, listing or about page URL to get Markdown (`/` → `/index.md`, the
+llms.txt text). Listing and category pages are also at `<path>/llms.txt` (`/blog/llms.txt`,
+`/tech/blog/llms.txt`). Design, decisions and open items: `.claude/MARKDOWN-PAGES-PLAN.md`.
+
+- **Registry:** `src/utils/markdown-pages.ts` `getMarkdownPages()` (memoised map of site path →
+  `{ listing, render }`), served by `src/pages/[...mdPath].md.ts` and
+  `src/pages/[...listing]/llms.txt.ts`. Entries come from the content API (`content-api.ts`,
+  which now also keeps `html`: each entry's `rendered.html`), so its policies apply: externally
+  published = summary + link, podcasts get their Q&A, articles get video chapters/transcript.
+  List-only types (clients, events, games, courses) are inlined in full in their listings.
+  Category landings show the 10 newest per type plus a link to the full `/<category>/<type>.md`.
+  Pagination and tag pages have none. A new collection with detail pages gets `.md` for free via
+  the content API `TYPES`; a new static page needs adding to `STATIC_PAGES`.
+- **Body:** rendered HTML → Markdown (`src/utils/html-to-markdown.ts`, unified + `rehype-remark`;
+  self-check `node src/utils/html-to-markdown.check.ts`), so the sponsor lands at the page's slot.
+  Static pages (`cv`, `community`, `contact`, `ai`) use their source via `readStaticPage`.
+- **Negotiation:** `netlify/edge-functions/markdown.ts` sets `Vary: Accept` on both HTML and
+  Markdown. It fetches `<path>.md` for `Accept: text/markdown` and falls back to HTML
+  when there's none. `public/_headers` serves `/*.md` and `/*/llms.txt` as `text/markdown` with
+  `X-Robots-Tag: noindex`.
+- **Discovery:** `<link rel="alternate" type="text/markdown">` in `MetaTags.astro` (only where a
+  `.md` exists), "This page as Markdown" in `AIShare`, whose Copy as Markdown now fetches the
+  `.md` (the in-browser DOM converter is gone), a line in `llms.txt`, MCP `INSTRUCTIONS`, `/ai`
+  and the AI features post (`modifiedDate` 2026-12-13).
+
+### Done: Agent Skills discovery (2026-12-13)
+
+Four skills at `public/.well-known/agent-skills/<name>/SKILL.md` (`chris-chinchilla-content`,
+`work-with-chris-chinchilla`, `chris-chinchilla-events`, `chris-chinchilla-mcp`), indexed at
+`/.well-known/agent-skills/index.json` per the Cloudflare discovery RFC draft v0.2.0
+(https://github.com/cloudflare/agent-skills-discovery-rfc). The index is built by
+`src/pages/.well-known/agent-skills/index.json.ts` → `src/utils/agent-skills.ts`, which reads
+each skill's frontmatter `description` and hashes the file's bytes for `digest`, so **edit only
+the `SKILL.md` files**; the index follows. A skill whose `name` doesn't match its folder or the
+naming rules, or whose description is empty or over 1024 characters, fails the build. Adding a
+skill means adding a folder. `public/_headers` gives the folder open CORS, serves the index as
+`application/json`, and sends `Link: rel="agent-skills"` on every response. Listed on `/ai`, in
+`llms.txt`, and in the AI features post. Keep skill text in step with the site: the work-with
+skill points to `/contact` for prices rather than copying them; the content and MCP skills list
+section and type slugs, which change when a content type is added.
+
+### Done: last-modified date on every page (2026-12-13)
+
+External feedback asked for a last-modified signal on every page. All built pages except 404 now
+have one (see the SEO checklist bullet above). Backfilled `modifiedDate` from git, using each
+file's last commit that touched 40 files or fewer so tag/audit sweeps don't count: gear (32),
+software (10), `cv.md`, `community.md`, `contact.mdx`, and `ai.md` (2026-12-13). Clients gained
+`updateFields` in the schema and all 38 got 2025-07-18 (their creation; later commits only
+changed tags, images and categories). `/support` uses a hand-set `modifiedTime` in
+`support.astro` because `support.json` has no dates: update it when the support links change.
+Tests: `listing-dates.ts` cases in `scripts/markdown.test.mjs`.
+The about, gear and software pages show the date as a visible "Updated" line; `hideUpdated:
+true` in frontmatter (`MarkdownLayout`) hides it but keeps `article:modified_time`. The CV uses
+it at Chris's request.
+
 ### Not done yet
 
 1. **Old standalone listing pages still exist in parallel** with the new dynamic route for
@@ -570,6 +655,10 @@ from where Raindrop pointed, not copied.
    stale; those files no longer exist.
 2. **No redirects** from any old archive URLs to category-based URLs if those old routes are
    eventually removed.
+3. **Canonical URLs 301 to a trailing-slash version in production** (noted 2026-12-13, deferred by
+   Chris for later). Canonical tags, the sitemap, `llms.txt` and internal links use the no-slash
+   form, and each redirects. Details and candidate fixes: `.claude/SEO-AEO-AUDIT.md`, "Open:
+   canonical URLs redirect". Confirm with Chris before changing; it affects every public URL.
 
 3. **Newsletter issues with no links (parked 2026-12-11).** `130325`, `190225` and `310726` returned
    no bookmarks from Raindrop during the backfill, so their pages have no link list. Not checked

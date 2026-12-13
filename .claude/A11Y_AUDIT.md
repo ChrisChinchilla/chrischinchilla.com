@@ -130,6 +130,11 @@ agents" line (`Footer.astro`) uses plain text links with `hover:underline` in `g
 (10.3:1 light, 7.0:1 dark). Not done: a keyboard walkthrough of the menu (arrow-key navigation is
 not implemented for the existing menu either, items are reachable by Tab) and a screen-reader pass.
 
+2026-12-13: the group gained a "This page as Markdown" link (visible text, `role="menuitem"`,
+`aria-hidden` icon, same classes as its siblings, so the same contrast). Copy as Markdown now
+fetches the page's `.md`; its feedback is unchanged (visible label flashes "Copied!"/"Failed to
+copy").
+
 
 ## Article videos (2026-11-04)
 

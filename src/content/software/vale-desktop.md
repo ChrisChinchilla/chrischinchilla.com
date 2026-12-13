@@ -10,6 +10,7 @@ status: Work in progress
 tags:
   - Vale
   - Software
+modifiedDate: 2026-11-08
 ---
 
 Vale Desktop is a desktop app in development for writers and editors who use the [Vale](https://vale.sh) prose linter. It's currently a work in progress. More details will follow as development progresses.

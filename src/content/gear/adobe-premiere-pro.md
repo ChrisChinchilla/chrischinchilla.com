@@ -7,6 +7,7 @@ current: true
 tags:
   - Software
   - Video
+modifiedDate: 2026-08-25
 ---
 
 I currently edit almost all of my videos with [Adobe Premiere](https://www.adobe.com/products/premiere.html). Much of the reason I stick to Adobe tools is that I am grandfathered into an education license at a great price, so it's hard to switch away from a deal I will never receive again. However, Adobe have also now changed their pricing model and this discounted rate will stop at the end of 2026, so I am weighing up Final Cut Pro and DaVinci Resolve as alternatives.

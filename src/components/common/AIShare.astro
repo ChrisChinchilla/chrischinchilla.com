@@ -2,16 +2,15 @@
 export interface Props {
   url: string;
   title: string;
-  frontmatter: Record<string, unknown>;
 }
 
 import { SITE } from '~/config.mjs';
-import { getRandomSponsorMarkdown } from '~/utils/sponsor';
+import { markdownPath } from '~/utils/markdown-listing';
 
-const { url, title, frontmatter } = Astro.props;
+const { url, title } = Astro.props;
 
-// One sponsor appended to the copied Markdown; fixed at build time, so it changes per build.
-const sponsorMarkdown = await getRandomSponsorMarkdown();
+// Every page using this menu (MarkdownLayout) has a Markdown version; Copy as Markdown fetches it.
+const markdownUrl = markdownPath(new URL(url).pathname.replace(/\/+$/, '') || '/');
 
 const prompt = encodeURIComponent(`Please read and summarise "${title}": ${url}`);
 
@@ -40,11 +39,6 @@ const mcpUrl = `${SITE.origin}/mcp`;
 const sectionPrompt = section
   ? `Use the chrischinchilla.com MCP server (${mcpUrl}). Call list_content with type "${section.type}" to browse ${section.label.toLowerCase()}, search_content to find specific topics, and get_content to read an entry in full.`
   : '';
-
-// Serialise frontmatter to JSON for safe DOM embedding (avoids HTML entity issues in data attributes)
-const frontmatterJson = JSON.stringify(frontmatter, (_key, value) =>
-  value instanceof Date ? value.toISOString() : value
-);
 ---
 
 <div
@@ -77,13 +71,10 @@ const frontmatterJson = JSON.stringify(frontmatter, (_key, value) =>
     class="hidden flex-col gap-1 items-end w-52"
     role="menu"
   >
-    <!-- Frontmatter data — JSON avoids HTML entity encoding issues in attributes -->
-    <script id="ai-frontmatter-data" type="application/json" is:inline set:html={frontmatterJson}></script>
-    <script id="ai-sponsor-data" type="application/json" is:inline set:html={JSON.stringify(sponsorMarkdown)}></script>
-
     <!-- Copy as Markdown -->
     <button
       id="ai-copy-md"
+      data-md-url={markdownUrl}
       class="ai-share-btn w-full flex items-center gap-3 rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 shadow px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
       role="menuitem"
       title="Copy page as Markdown"
@@ -174,6 +165,21 @@ const frontmatterJson = JSON.stringify(frontmatter, (_key, value) =>
         </button>
       )}
 
+      <a
+        href={markdownUrl}
+        class="ai-share-btn w-full flex items-center gap-3 rounded-xl bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 shadow px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-700 transition-colors"
+        role="menuitem"
+        title="This page as Markdown (also served for Accept: text/markdown)"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="8" y1="13" x2="16" y2="13"/>
+          <line x1="8" y1="17" x2="13" y2="17"/>
+        </svg>
+        This page as Markdown
+      </a>
+
       {section && (
         <a
           href={`/api/content/${section.type}.json`}
@@ -256,50 +262,6 @@ const frontmatterJson = JSON.stringify(frontmatter, (_key, value) =>
       }, { signal });
     }
 
-    function nodeToMarkdown(node: Node): string {
-      if (node.nodeType === Node.TEXT_NODE) {
-        return node.textContent ?? '';
-      }
-      if (node.nodeType !== Node.ELEMENT_NODE) return '';
-
-      const el = node as HTMLElement;
-      const tag = el.tagName.toLowerCase();
-      const children = Array.from(el.childNodes).map(nodeToMarkdown).join('');
-
-      switch (tag) {
-        case 'a': {
-          const href = el.getAttribute('href') ?? '';
-          return href ? `[${children}](${href})` : children;
-        }
-        case 'strong': case 'b': return `**${children}**`;
-        case 'em': case 'i': return `*${children}*`;
-        case 'code': return el.closest('pre') ? children : `\`${children}\``;
-        case 'pre': return `\`\`\`\n${el.textContent}\n\`\`\`\n\n`;
-        case 'h1': return `# ${children}\n\n`;
-        case 'h2': return `## ${children}\n\n`;
-        case 'h3': return `### ${children}\n\n`;
-        case 'h4': return `#### ${children}\n\n`;
-        case 'h5': return `##### ${children}\n\n`;
-        case 'h6': return `###### ${children}\n\n`;
-        case 'p': return `${children}\n\n`;
-        case 'br': return `\n`;
-        case 'hr': return `---\n\n`;
-        case 'blockquote': return children.split('\n').map(l => `> ${l}`).join('\n') + '\n\n';
-        case 'ul': return children + '\n';
-        case 'ol': {
-          let i = 0;
-          return Array.from(el.children).map(li => `${++i}. ${nodeToMarkdown(li).replace(/^- /, '')}`).join('\n') + '\n\n';
-        }
-        case 'li': return `- ${children}\n`;
-        case 'img': {
-          const src = el.getAttribute('src') ?? '';
-          const alt = el.getAttribute('alt') ?? '';
-          return `![${alt}](${src})\n\n`;
-        }
-        default: return children;
-      }
-    }
-
     const claudeBtn = document.getElementById('ai-open-claude');
     if (claudeBtn) {
       claudeBtn.addEventListener('click', () => {
@@ -327,46 +289,28 @@ const frontmatterJson = JSON.stringify(frontmatter, (_key, value) =>
       }, { signal });
     }
 
-    function toYamlFrontmatter(obj: Record<string, unknown>): string {
-      const lines = ['---'];
-      for (const [key, value] of Object.entries(obj)) {
-        if (value === null || value === undefined) continue;
-        if (Array.isArray(value)) {
-          lines.push(`${key}:`);
-          for (const item of value) lines.push(`  - ${item}`);
-        } else if (typeof value === 'string' && (value.includes('\n') || value.includes(':'))) {
-          lines.push(`${key}: |`);
-          for (const line of value.split('\n')) lines.push(`  ${line}`);
-        } else {
-          lines.push(`${key}: ${value}`);
-        }
-      }
-      lines.push('---');
-      return lines.join('\n');
-    }
-
     if (copyBtn && copyLabel) {
       copyBtn.addEventListener('click', async () => {
-        const dataEl = document.getElementById('ai-frontmatter-data');
-        const raw = dataEl ? JSON.parse(dataEl.textContent ?? '{}') : {};
-        const frontmatter = toYamlFrontmatter(raw);
-
-        const article = document.querySelector('.prose');
-        const bodyText = article ? nodeToMarkdown(article) : '';
-
-        const sponsorEl = document.getElementById('ai-sponsor-data');
-        const sponsor: string = sponsorEl ? JSON.parse(sponsorEl.textContent ?? '""') : '';
-
-        const markdown = `${frontmatter}\n\n${bodyText}${sponsor ? `\n\n---\n\n${sponsor}\n` : ''}`;
-
+        // The page's .md version (src/utils/markdown-pages.ts), so the copy matches what agents get.
+        const markdown = fetch(copyBtn.dataset.mdUrl ?? '').then((response) => {
+          if (!response.ok) throw new Error(`Markdown ${response.status}`);
+          return response.text();
+        });
+        let message = 'Copied!';
         try {
-          await navigator.clipboard.writeText(markdown);
-          copyLabel.textContent = 'Copied!';
-          setTimeout(() => { copyLabel.textContent = 'Copy as Markdown'; }, 2000);
+          // A ClipboardItem holding a promise keeps the click's permission across the fetch (Safari).
+          await navigator.clipboard.write([
+            new ClipboardItem({ 'text/plain': markdown.then((text) => new Blob([text], { type: 'text/plain' })) }),
+          ]);
         } catch {
-          copyLabel.textContent = 'Failed to copy';
-          setTimeout(() => { copyLabel.textContent = 'Copy as Markdown'; }, 2000);
+          try {
+            await navigator.clipboard.writeText(await markdown);
+          } catch {
+            message = 'Failed to copy';
+          }
         }
+        copyLabel.textContent = message;
+        setTimeout(() => { copyLabel.textContent = 'Copy as Markdown'; }, 2000);
       }, { signal });
     }
 

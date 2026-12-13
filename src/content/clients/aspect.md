@@ -13,6 +13,7 @@ tags:
   - Testing
   - Continuous Integration
   - CD
+modifiedDate: 2025-07-18
 ---
 
 Aspect creates tools and hosts a platform for fast, scalable, developer workflows and infrastructure for Bazel. I help with documentation and the occasional technical blog post.

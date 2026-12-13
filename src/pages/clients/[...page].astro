@@ -18,6 +18,7 @@ export const getStaticPaths = (async ({ paginate }) => {
 const { page } = Astro.props as { page: Page<CollectionEntry<'clients'>> };
 
 const meta = {
+  listingKeys: page.data.map((entry) => entry.id),
   title: 'Clients',
   description: 'I\'ve worked with dozens of clients over the past 10 years. Small to large and spread across multiple industries. If you\'re looking for technical or creative text, audio, or video creation or editing: <p><a class="btn btn-primary font-btn sm:mb-0 sm:mt-6 w-80" href="contact">Get in touch</a></p>',
   // canonical: post.canonical || url,

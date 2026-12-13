@@ -9,6 +9,7 @@ end_date: 2023
 tags:
   - Docker
   - Containers
+modifiedDate: 2025-07-18
 ---
 
 Docker Inc is a major contributor to many container-related technologies and its own commercial offerings. I was a staff technical writer on the documentation team and was attached to working on a number of commercial products. My responsibilities included:

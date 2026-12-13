@@ -40,3 +40,14 @@ Design and file map: see "Done: podcast Q&A merged into episode pages" in `.clau
   the stub's `publishDate`.
 - **`FAQPage` markup.** Skipped on purpose: Google restricts FAQ rich results, and headings plus
   `text` in the JSON-LD cover answer engines.
+- **Stubs whose slug matches no feed episode (found 2026-12-13).** Their tags/transcript overlay
+  never reaches an episode page, and `llms.txt` used to link them as dead `/podcast/<slug>` URLs
+  (it now lists episodes from the feed instead). Rename each stub to its episode's slug:
+  `WWW1.md`, `nikola-pavesic.md` (→ `infobips-global-startup-program-with-nikola-pavesic`),
+  `precious-metal-recovery-regenx.md` (→ `precious-metal-recovery-with-regenx`),
+  `containers-with-platform9-and-root.md` (→
+  `container-management-and-security-with-platform9-and-root`),
+  `functional-licenses-and-the-open-source-pledge-with-chad-whiteacre-of-sentry.md` (→
+  `...-chad-whitacre-of-sentry`), `automating-complexity-for-all-with-fabia-q-veit-of-make-com.md`
+  (→ `...-of-makecom`). The build's "Entry podcasts → … was not found" warnings list the episode
+  side; `WWW1.md` (id `www1`) needs checking by hand.

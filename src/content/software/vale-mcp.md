@@ -17,6 +17,7 @@ tags:
   - MCP
   - AI
   - Software
+modifiedDate: 2026-11-25
 ---
 
 [Vale MCP](https://github.com/ChrisChinchilla/Vale-MCP) is a [Model Context Protocol](https://modelcontextprotocol.io/) server that lets AI assistants such as Claude Desktop and Cursor check text with [Vale](https://vale.sh), the prose linter I use for most of my technical writing and editing work. It finds your `.vale.ini` the same way Vale does, runs the lint, and returns the alerts grouped by severity.

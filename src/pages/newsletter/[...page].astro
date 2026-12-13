@@ -19,6 +19,7 @@ allNewsletters = allNewsletters.sort((a, b) => new Date(b.data.date).valueOf() -
 
 const { page } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>;
 const meta = {
+  listingKeys: page.data.map((entry) => entry.id),
   title: 'Newsletter',
   description: 'My roughly fortnightly newsletter.',
   // canonical: post.canonical || url,

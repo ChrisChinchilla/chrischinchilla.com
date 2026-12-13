@@ -13,6 +13,7 @@ tags:
   - CD
   - DevOps
   - Containers
+modifiedDate: 2025-07-18
 ---
 
 Humanitec is building a platform to automate the continuous delivery process for Kubernetes-native applications. I contribute technical articles to their blog.

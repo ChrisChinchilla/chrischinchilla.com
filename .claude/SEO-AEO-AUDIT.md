@@ -79,6 +79,12 @@ every individual newsletter issue as a pagination page. Narrowed the regex to ma
 1-2 digit page numbers; verified against the built `sitemap-0.xml` that every
 `/newsletter/*` URL now gets the correct priority.
 
+**Canonical-only sitemap (2026-12-13).** `filter: isCanonicalHere` (`src/utils/sitemap.ts`)
+leaves out pages whose built HTML has a canonical on another host. That removed the ~448
+syndicated posts (`publication_url`, canonical = the original publication), which had been
+listed in the sitemap while pointing Google elsewhere. Tag and pagination pages stay in the
+sitemap by choice.
+
 ## 4. llms.txt / llms-full.txt
 
 **Status: Fixed.** Two hand-rolled endpoints:
@@ -108,6 +114,26 @@ files from `MetaTags.astro` with the llms.txt v2 standard `rel="describedby"` re
 `type="text/markdown"`; both endpoint responses now use the matching `text/markdown`
 content type, reinforced by explicit Netlify rules in `public/_headers` for the static
 deployment.
+
+**Markdown versions of pages (2026-12-13).** Content, listing, category and about pages also have
+a `.md` version (`/blog/<id>.md`, `/blog.md`, `/tech.md`, `/cv.md`, `/index.md`), listings also
+at `<path>/llms.txt`, and `Accept: text/markdown` requests get the Markdown at the normal URL via
+a Netlify Edge Function. They duplicate the HTML, so `public/_headers` sends `X-Robots-Tag:
+noindex` for them and they stay out of the sitemap; each HTML page links its version with
+`<link rel="alternate" type="text/markdown">`. Built from `src/utils/markdown-pages.ts`; the
+root `llms.txt` has a line pointing to them. See `.claude/MARKDOWN-PAGES-PLAN.md`.
+
+**Sitemap coverage feedback (2026-12-13).** An external check reported "llms.txt covers 488/930
+sitemap doc pages; 442 missing; 35 llms.txt links not in sitemap". The live comparison showed
+2,610 sitemap URLs: 448 syndicated posts (fixed by the canonical-only sitemap), ~737 tag pages and
+~115 pagination pages (listings, deliberately not in llms.txt), ~230 videos (no section in
+llms.txt), books and music linking their store instead of their page, podcasts listed from the
+stub collection (6 stubs whose slugs don't match a feed episode, so dead links, and some episodes
+missing) and no listing/category pages. Fixed: `llms.txt` now links books and music to their
+pages, lists podcasts and videos from the feeds via the content API, adds `/support`, and has a
+"Sections" list of listing and category pages; the course fallback link `/videos/<id>` (no such
+page) is now `/courses`, in both files. Remaining differences are tag/pagination pages, and
+`/llms-full.txt` itself (linked from `llms.txt`, not a sitemap page).
 
 ## 5. Structured data (JSON-LD)
 
@@ -314,3 +340,32 @@ failure). `/music/<id>` `CreativeWork` JSON-LD now carries `sameAs` (every store
 `audio` (`AudioObject` with `embedUrl`); `StructuredData` passes `sameAs`/`audio` through for any
 `CreativeWork` that supplies them. `llms-full.txt` lists each release's `Listen/buy (<label>): <url>`
 links. Not done: `MusicAlbum`/`MusicRecording` types (would need track data), and `llms.txt` links.
+
+## Agent Skills discovery (2026-12-13)
+
+External feedback: "No agent skills index was found at /.well-known/agent-skills/index.json."
+Fixed: four `SKILL.md` files under `public/.well-known/agent-skills/` and a build-time index
+(`$schema` v0.2.0, `type: skill-md`, SHA-256 `digest` of the published bytes). Served with
+`Access-Control-Allow-Origin: *`, the index as `application/json`, the skills as `text/markdown`
+(with `X-Robots-Tag: noindex` from the `/*.md` rule), and advertised with a site-wide
+`Link: </.well-known/agent-skills/index.json>; rel="agent-skills"` header. Not in the sitemap.
+Not done: a `/.well-known/api-catalog` (RFC 9727) entry, which the discovery guidance also
+suggests; there is no api-catalog yet.
+
+## Last-modified date on every page (2026-12-13)
+
+External feedback: publish a last-modified date on every page (`article:modified_time`,
+`dateModified`, a visible "Last updated" line or a `Last-Modified` header). Before: only posts,
+stories, newsletters, books and music (article meta) and podcasts (JSON-LD) had one. After: 2,371
+of 2,373 built pages (all but 404, and `/videos` only in offline builds). Mechanism and
+maintenance: CLAUDE.md, "Last-modified date on every page". Netlify sends no `Last-Modified`
+header for static pages; not added, since the in-page dates cover it.
+
+**Open: canonical URLs redirect.** Production 301-redirects every path without a trailing slash
+to the slash version (e.g. `/blog/2025/30-years-mysql` → `/blog/2025/30-years-mysql/`), but the
+site is configured for no trailing slash: canonical tags, the sitemap, `llms.txt` and internal
+links all use the no-slash form, so each of those URLs is a redirect. Likely Netlify's
+pretty-URL handling of `dist/<path>/index.html`; candidate fixes are `build.format: 'file'` in
+`astro.config.ts` (emits `<path>.html`) or switching the site to trailing slashes. Not changed
+yet: it affects every public URL, so decide deliberately and check on a deploy preview.
+

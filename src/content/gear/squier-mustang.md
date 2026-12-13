@@ -7,6 +7,7 @@ current: true
 tags:
   - Music
   - Guitar
+modifiedDate: 2026-09-23
 ---
 
 When I decided I wanted to buy a new guitar again about ten years ago, I opted for this pale blue slab of oddness. I am still not completely sure if I like its sound, but I certainly like how it looks…

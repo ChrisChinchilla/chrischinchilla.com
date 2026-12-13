@@ -6,6 +6,7 @@ affiliate_url: https://obsproject.com/
 current: true
 tags:
   - Software
+modifiedDate: 2026-08-25
 ---
 
 I use [OBS](https://obsproject.com/) for recording almost all my YouTube videos.

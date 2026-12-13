@@ -10,6 +10,7 @@ tags:
   - Cross-platform
   - SDK
   - API
+modifiedDate: 2025-07-18
 ---
 
 Slint is a cross-platform SDK for building UIs. I helped the team overhaul their documentation tooling and rewrote their quickstart guides.

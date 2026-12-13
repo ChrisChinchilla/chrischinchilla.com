@@ -10,6 +10,7 @@ end_date: 2025
 tags:
   - Data
   - Distributed Systems
+modifiedDate: 2025-07-18
 ---
 
 Expanso is a distributed computing platform designed for cloud, on-prem, and edge environments. It simplifies data management, making it easy to schedule workloads & gain insights fast. I helped with technical blog posts and documentation.
