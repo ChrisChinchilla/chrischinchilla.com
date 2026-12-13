@@ -18,6 +18,7 @@ tags:
   - VS Code
   - Markdown
   - Software
+modifiedDate: 2026-11-08
 ---
 
 [Pandoc VSCode](https://github.com/ChrisChinchilla/vscode-pandoc) lets you render markdown documents to PDF, Word, or HTML from directly within Visual Studio Code, using [Pandoc](https://pandoc.org) as the conversion engine. Trigger a render via the command palette or a keyboard shortcut, then pick the output format from a list.

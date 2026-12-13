@@ -10,6 +10,7 @@ tags:
   - Kubernetes
   - Observability
 current: false
+modifiedDate: 2025-07-18
 ---
 
 Chronosphere is the steward for M3, the highly available time series database, and its commercial offering. I was the sole tech writer for both projects, and my role included:

@@ -21,6 +21,7 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 const { page } = Astro.props as { page: Page<PodcastEpisode> };
 const meta = {
+  listingKeys: page.data.map((episode) => slugify(getPodcastEpisodeTitle(episode))),
   title: 'Tech Lounge podcast',
   description: 'Every two weeks, the tech lounge invites tech luminaries, entrepreneurs, and creatives from small scrappy startups and open source enthusiasts to those working in large global companies. If you\'re interested in deep and creative technology and conversations with some of its most interesting practitioners, this is the show for you. Come in and get yourself comfortable.',
   image: showImage,

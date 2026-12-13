@@ -32,14 +32,15 @@ export const getStaticPaths = (async ({ paginate }) => {
 }) satisfies GetStaticPaths;
 const { page, upcomingEvents } = Astro.props;
 
-const meta = {
-  title: 'Events',
-  description: 'I have spoken at and reported on hundreds of events around the world.',
-};
-
 const upcoming = page.currentPage === 1 ? upcomingEvents : [];
 const past = page.data;
 const displayedEvents = [...upcoming, ...past];
+
+const meta = {
+  listingKeys: displayedEvents.map((entry) => entry.id),
+  title: 'Events',
+  description: 'I have spoken at and reported on hundreds of events around the world.',
+};
 
 const eventListData = {
   events: displayedEvents.map((event) => ({

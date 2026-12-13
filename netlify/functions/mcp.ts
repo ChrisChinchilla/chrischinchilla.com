@@ -21,7 +21,8 @@ const MAX_REQUEST_BYTES = 64 * 1024;
 const INSTRUCTIONS =
   "Read-only access to Chris Chinchilla's website: blog posts, books, stories, newsletters, music, software, gear, " +
   'courses, games, events, clients, podcasts and videos. Call list_content_types first to see what exists, ' +
-  'then list_content / search_content to find entries and get_content to read one in full.';
+  'then list_content / search_content to find entries and get_content to read one in full. ' +
+  'Content, listing and about pages also have a Markdown version at their URL plus .md.';
 
 // Fetch the static API from the deploy this function belongs to (falls back to production).
 const baseUrl = (): string => process.env.DEPLOY_URL || process.env.URL || SITE_URL;

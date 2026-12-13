@@ -138,6 +138,7 @@ const clients = defineCollection({
       company_url: z.string().url().optional(),
       start_date: z.number().optional(),
       end_date: z.number().optional(),
+      ...updateFields,
       category: z.string().optional(),
       categories: z.any().optional(),
       tags: z.array(z.string()).optional(),

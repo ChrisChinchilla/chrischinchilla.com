@@ -15,6 +15,7 @@ project_url: https://github.com/ChrisChinchilla/Apple-style-guide
 tags:
   - Vale
   - Software
+modifiedDate: 2026-11-08
 ---
 
 [Apple Style Guide](https://github.com/ChrisChinchilla/Apple-style-guide) is a [Vale](https://vale.sh) linter style implementing rules from the [Apple Style Guide](https://support.apple.com/guide/applestyleguide/) (June 2025 edition), so teams following Apple's writing conventions can lint for them automatically.

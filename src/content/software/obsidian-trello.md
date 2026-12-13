@@ -17,6 +17,7 @@ tags:
   - Obsidian
   - Trello
   - Software
+modifiedDate: 2026-11-08
 ---
 
 [Obsidian Trello](https://github.com/nathonius/obsidian-trello) is a community plugin for [Obsidian](https://obsidian.md) that connects Trello cards to notes, so you can see and update labels, comments, and checklists without leaving Obsidian. Cards are linked from a dedicated Trello pane, with a command to connect an existing card or create a new one directly from a note.

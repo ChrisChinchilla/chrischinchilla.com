@@ -72,6 +72,7 @@ const pageBase = getCategoryTypePermalink(category.slug, contentType.slug);
 const totalPages = Math.ceil(page.total / page.size);
 
 const meta = {
+  listingKeys: page.data.map((entry: { id: string }) => entry.id),
   title: `${category.title}: ${contentType.label}`,
   description: `${totalEntries} ${contentType.label.toLowerCase()} items in ${category.title}.`,
 };

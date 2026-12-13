@@ -11,6 +11,7 @@ end_date: 2018
 tags:
   - IoT
   - Visualisation
+modifiedDate: 2025-07-18
 ---
 
 HERE provides mapping data and related services to individuals and companies. I helped their innovation team with documentation, examples and developer experience.

@@ -68,7 +68,8 @@ const publishedDate = dates.publishedDate ? new Date(dates.publishedDate) : unde
 const modifiedDate = dates.modifiedDate ? new Date(dates.modifiedDate) : undefined;
 const formatLongDate = (date: Date) =>
   date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-const showUpdated = !!modifiedDate;
+// `hideUpdated: true` keeps the date machine-readable (article:modified_time) but off the page.
+const showUpdated = !!modifiedDate && !frontmatter?.hideUpdated;
 const updateNote: string | undefined = showUpdated ? frontmatter?.updateNote : undefined;
 
 const meta: MetaSEO = {
@@ -164,7 +165,6 @@ const shareSummary = frontmatter?.summary || frontmatter?.description;
   <AIShare
     url={Astro.url.href}
     title={frontmatter.title}
-    frontmatter={frontmatter}
   />
   <Footer />
 </Layout>

@@ -20,6 +20,7 @@ export const getStaticPaths = (async ({ paginate }) => {
 
 const { page } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>;
 const meta = {
+  listingKeys: page.data.map((entry) => entry.id),
   title: 'Books',
   description: 'The fiction and non-fiction books I have contributed to, written, or edited.',
   // canonical: post.canonical || url,

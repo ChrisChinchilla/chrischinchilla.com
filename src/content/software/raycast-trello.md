@@ -17,6 +17,7 @@ tags:
   - Raycast
   - Trello
   - Software
+modifiedDate: 2026-11-08
 ---
 
 The Trello extension for [Raycast](https://go.chrischinchilla.com/raycast) brings Trello into Raycast's launcher: fetching and searching cards assigned to you, searching and browsing boards, viewing a board's lists and members, creating cards, and moving or deleting cards, all without opening Trello itself.

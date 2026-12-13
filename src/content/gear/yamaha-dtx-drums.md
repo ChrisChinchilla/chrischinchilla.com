@@ -8,6 +8,7 @@ tags:
   - Music
   - Drums
   - MIDI
+modifiedDate: 2026-09-24
 ---
 
 Originally this was a DTX 532 kit, but I have since upgraded the sound unit to the [DTX Pro](https://www.amazon.com/Yamaha-DTX-PRO-Drum-Module/dp/B08NW8CW12?ref=as_li_ss_tl&ie=UTF8&linkCode=sl1&tag=gregamamma-20&th=1) and the snare to an [XP120L-M](https://www.amazon.de/s?k=Yamaha+XP120L-M).

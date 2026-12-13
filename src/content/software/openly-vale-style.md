@@ -15,6 +15,7 @@ project_url: https://github.com/ChrisChinchilla/Openly
 tags:
   - Vale
   - Software
+modifiedDate: 2026-11-08
 ---
 
 [Openly](https://github.com/ChrisChinchilla/Openly) is a [Vale](https://vale.sh) linter style that attempts to emulate features of the commercial, closed-source Grammarly, running entirely locally through Vale instead of sending your writing to a third-party service.

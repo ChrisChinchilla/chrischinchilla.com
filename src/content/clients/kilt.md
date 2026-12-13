@@ -10,6 +10,7 @@ tags:
   - Identity
   - SDK
   - Blockchain
+modifiedDate: 2025-07-18
 ---
 
 KILT provides secure, practical identity solutions for enterprises and consumers. I helped the team overhaul documentation and platform as well as documenting new features and creating video content.

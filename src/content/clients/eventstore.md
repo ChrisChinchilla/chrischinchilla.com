@@ -12,6 +12,7 @@ tags:
   - Databases
   - Developer Tools
   - Event Sourcing
+modifiedDate: 2025-07-18
 ---
 
 Event Store is an open-source, functional database with Complex Event Processing in C# JavaScript. I maintained their documentation and technical blog posts.

@@ -20,6 +20,7 @@ export const getStaticPaths = (async ({ paginate }) => {
 const { page } = Astro.props as InferGetStaticPropsType<typeof getStaticPaths>;
 
 const meta = {
+  listingKeys: page.data.map((entry) => entry.id),
   title: 'Software',
   description: 'Apps, editor extensions, plugins, and writing tools I have created or contributed to.',
 };

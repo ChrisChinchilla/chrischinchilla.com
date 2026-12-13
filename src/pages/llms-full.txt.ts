@@ -1,34 +1,16 @@
+import { escapeMarkdownLabel } from '~/utils/markdown-listing';
 import { getContentDates, type ContentDates } from '~/utils/content-dates';
 import { getCollection } from 'astro:content';
-import fs from 'node:fs';
-import path from 'node:path';
-import matter from 'gray-matter';
 import { getArticleVideos, getVideoArticleMap } from '~/utils/video-articles';
 import { formatClock } from '~/utils/video-data';
 import { SITE } from '~/config.mjs';
 import { getRandomSponsorMarkdown } from '~/utils/sponsor';
+import { STATIC_PAGES, readStaticPage } from '~/utils/markdown-pages';
 
 const origin = SITE.origin;
 
-// Static, non-collection pages (no shared frontmatter schema): read their real body
-// content directly from src/pages/ rather than hand-duplicating it here.
-function readStaticPage(filename: string): { title: string; body: string } {
-  const filePath = path.resolve(process.cwd(), 'src/pages', filename);
-  const raw = fs.readFileSync(filePath, 'utf-8');
-  const { data, content } = matter(raw);
-  const body = content
-    .split('\n')
-    .filter((line) => !/^import .+ from ['"].+['"];?$/.test(line.trim()) && !/^<[A-Za-z][^>]*\/>$/.test(line.trim()))
-    .join('\n')
-    .trim();
-  return { title: data.title ?? filename, body };
-}
-
 const staticPages = [
-  { ...readStaticPage('cv.md'), path: '/cv' },
-  { ...readStaticPage('community.md'), path: '/community' },
-  { ...readStaticPage('contact.mdx'), path: '/contact' },
-  { ...readStaticPage('ai.md'), path: '/ai' },
+  ...STATIC_PAGES.map((page) => ({ ...readStaticPage(page), path: page.path })),
   { title: 'Courses', path: '/courses', body: 'Video courses Chris has produced or contributed to.' },
 ];
 
@@ -50,65 +32,66 @@ function sectionSeparator(
   url: string,
   date: string,
   summary?: string,
-  data: ContentDates & { updateNote?: string } = {},
+  data: ContentDates & { updateNote?: string } = {}
 ): string {
-  const lines = [`## [${title}](${url})`, ``, `Date: ${date}`, ...updateLines(data)];
+  const lines = [`## [${escapeMarkdownLabel(title)}](${url})`, ``, `Date: ${date}`, ...updateLines(data)];
   if (summary) lines.push(``, summary);
   lines.push('', '---', '');
   return lines.join('\n');
 }
 
 export const GET = async () => {
-  const [posts, stories, newsletters, books, music, av, gear, software, podcasts, games, events, clients] = await Promise.all([
-    getCollection('posts'),
-    getCollection('stories'),
-    getCollection('newsletters'),
-    getCollection('books'),
-    getCollection('music'),
-    getCollection('av'),
-    getCollection('gear'),
-    getCollection('software'),
-    getCollection('podcasts'),
-    getCollection('games'),
-    getCollection('events'),
-    getCollection('clients'),
-  ]);
+  const [posts, stories, newsletters, books, music, av, gear, software, podcasts, games, events, clients] =
+    await Promise.all([
+      getCollection('posts'),
+      getCollection('stories'),
+      getCollection('newsletters'),
+      getCollection('books'),
+      getCollection('music'),
+      getCollection('av'),
+      getCollection('gear'),
+      getCollection('software'),
+      getCollection('podcasts'),
+      getCollection('games'),
+      getCollection('events'),
+      getCollection('clients'),
+    ]);
 
-  const sortedPosts = posts
-    .sort((a, b) => new Date(b.data.publishDate).valueOf() - new Date(a.data.publishDate).valueOf());
+  const sortedPosts = posts.sort(
+    (a, b) => new Date(b.data.publishDate).valueOf() - new Date(a.data.publishDate).valueOf()
+  );
 
-  const sortedStories = stories
-    .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
+  const sortedStories = stories.sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
 
-  const sortedNewsletters = newsletters
-    .sort((a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf());
+  const sortedNewsletters = newsletters.sort(
+    (a, b) => new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf()
+  );
 
-  const sortedBooks = books
-    .sort((a, b) => new Date(b.data.publish_date).valueOf() - new Date(a.data.publish_date).valueOf());
+  const sortedBooks = books.sort(
+    (a, b) => new Date(b.data.publish_date).valueOf() - new Date(a.data.publish_date).valueOf()
+  );
 
-  const sortedMusic = music
-    .sort((a, b) => new Date(b.data.release_date).valueOf() - new Date(a.data.release_date).valueOf());
+  const sortedMusic = music.sort(
+    (a, b) => new Date(b.data.release_date).valueOf() - new Date(a.data.release_date).valueOf()
+  );
 
-  const sortedAv = av
-    .sort((a, b) => new Date(b.data.publish_date).valueOf() - new Date(a.data.publish_date).valueOf());
+  const sortedAv = av.sort((a, b) => new Date(b.data.publish_date).valueOf() - new Date(a.data.publish_date).valueOf());
 
-  const sortedGear = gear
-    .sort((a, b) => a.data.title.localeCompare(b.data.title));
+  const sortedGear = gear.sort((a, b) => a.data.title.localeCompare(b.data.title));
 
-  const sortedSoftware = software
-    .sort((a, b) => a.data.title.localeCompare(b.data.title));
+  const sortedSoftware = software.sort((a, b) => a.data.title.localeCompare(b.data.title));
 
-  const sortedPodcasts = podcasts
-    .sort((a, b) => (a.data.title ?? '').localeCompare(b.data.title ?? ''));
+  const sortedPodcasts = podcasts.sort((a, b) => (a.data.title ?? '').localeCompare(b.data.title ?? ''));
 
-  const sortedGames = games
-    .sort((a, b) => new Date(b.data.publish_date ?? 0).valueOf() - new Date(a.data.publish_date ?? 0).valueOf());
+  const sortedGames = games.sort(
+    (a, b) => new Date(b.data.publish_date ?? 0).valueOf() - new Date(a.data.publish_date ?? 0).valueOf()
+  );
 
-  const sortedEvents = events
-    .sort((a, b) => new Date(b.data.start_date).valueOf() - new Date(a.data.start_date).valueOf());
+  const sortedEvents = events.sort(
+    (a, b) => new Date(b.data.start_date).valueOf() - new Date(a.data.start_date).valueOf()
+  );
 
-  const sortedClients = clients
-    .sort((a, b) => (b.data.end_date ?? 0) - (a.data.end_date ?? 0));
+  const sortedClients = clients.sort((a, b) => (b.data.end_date ?? 0) - (a.data.end_date ?? 0));
 
   const lines: string[] = [
     `# ${SITE.name} — Full Content`,
@@ -122,7 +105,7 @@ export const GET = async () => {
   // About — static pages with no shared content collection schema
   lines.push('# About', '', '---', '');
   for (const page of staticPages) {
-    lines.push(`## [${page.title}](${origin}${page.path})`, '');
+    lines.push(`## [${escapeMarkdownLabel(page.title)}](${origin}${page.path})`, '');
     if (page.body) lines.push(page.body, '');
     lines.push('---', '');
   }
@@ -134,7 +117,10 @@ export const GET = async () => {
     if (!videoArticles.byArticleId.has(id)) return [];
     const out: string[] = [];
     for (const video of await getArticleVideos(id, { title })) {
-      out.push(`${video.role === 'primary' ? 'Video version' : 'Related video'}: [${video.title}](${video.watchUrl})`, '');
+      out.push(
+        `${video.role === 'primary' ? 'Video version' : 'Related video'}: [${escapeMarkdownLabel(video.title)}](${video.watchUrl})`,
+        ''
+      );
       if (video.chapters.length) {
         out.push('Video chapters:', ...video.chapters.map((c) => `- ${formatClock(c.start)} ${c.label}`), '');
       }
@@ -151,7 +137,15 @@ export const GET = async () => {
 
     if (post.data.publication_url) {
       // Externally published — link only, no body
-      lines.push(`## [${post.data.title}](${url})`, '', `Date: ${date}`, ...updateLines(post.data), '', `Originally published at: ${url}`, '');
+      lines.push(
+        `## [${escapeMarkdownLabel(post.data.title)}](${url})`,
+        '',
+        `Date: ${date}`,
+        ...updateLines(post.data),
+        '',
+        `Originally published at: ${url}`,
+        ''
+      );
       if (post.data.summary) lines.push(post.data.summary, '');
       lines.push(...(await videoLines(post.id, post.data.title)));
       lines.push('---', '');
@@ -170,7 +164,15 @@ export const GET = async () => {
     const date = new Date(story.data.date).toISOString().split('T')[0];
 
     if (story.data.publication_url) {
-      lines.push(`## [${story.data.title}](${url})`, '', `Date: ${date}`, ...updateLines(story.data), '', `Originally published at: ${url}`, '');
+      lines.push(
+        `## [${escapeMarkdownLabel(story.data.title)}](${url})`,
+        '',
+        `Date: ${date}`,
+        ...updateLines(story.data),
+        '',
+        `Originally published at: ${url}`,
+        ''
+      );
       if (story.data.summary) lines.push(story.data.summary, '');
       lines.push('---', '');
     } else {
@@ -187,7 +189,15 @@ export const GET = async () => {
     const date = new Date(newsletter.data.date).toISOString().split('T')[0];
 
     if (newsletter.data.publication_url) {
-      lines.push(`## [${newsletter.data.title}](${url})`, '', `Date: ${date}`, ...updateLines(newsletter.data), '', `Originally published at: ${url}`, '');
+      lines.push(
+        `## [${escapeMarkdownLabel(newsletter.data.title)}](${url})`,
+        '',
+        `Date: ${date}`,
+        ...updateLines(newsletter.data),
+        '',
+        `Originally published at: ${url}`,
+        ''
+      );
       if (newsletter.data.summary) lines.push(newsletter.data.summary, '');
       lines.push('---', '');
     } else {
@@ -203,10 +213,12 @@ export const GET = async () => {
     const url = entryUrl(`/podcast/${podcast.id}`, podcast.data.publication_url);
     const title = podcast.data.title ?? podcast.id;
 
-    lines.push(`## [${title}](${url})`, '');
+    lines.push(`## [${escapeMarkdownLabel(title)}](${url})`, '');
     if (podcast.data.category) lines.push(`Category: ${podcast.data.category}`, '');
-    if (podcast.data.publishDate) lines.push(`Published: ${new Date(podcast.data.publishDate).toISOString().split('T')[0]}`, '');
-    if (podcast.data.modifiedDate) lines.push(`Updated: ${new Date(podcast.data.modifiedDate).toISOString().split('T')[0]}`, '');
+    if (podcast.data.publishDate)
+      lines.push(`Published: ${new Date(podcast.data.publishDate).toISOString().split('T')[0]}`, '');
+    if (podcast.data.modifiedDate)
+      lines.push(`Updated: ${new Date(podcast.data.modifiedDate).toISOString().split('T')[0]}`, '');
     if (podcast.data.tags?.length) lines.push(`Tags: ${podcast.data.tags.join(', ')}`, '');
     const summary = podcast.data.summary ?? podcast.data.description;
     if (summary) lines.push(summary, '');
@@ -220,17 +232,17 @@ export const GET = async () => {
   // Books — metadata + body
   lines.push('# Books', '', '---', '');
   for (const book of sortedBooks) {
-    const externalUrl = book.data.publication_url ?? book.data.store_urls?.[0]?.url;
-    const url = entryUrl(`/books/${book.id}`, externalUrl);
+    const url = entryUrl(`/books/${book.id}`, book.data.publication_url);
     const date = new Date(book.data.publish_date).toISOString().split('T')[0];
 
     lines.push(
-      `## [${book.data.title}](${url})`,
+      `## [${escapeMarkdownLabel(book.data.title)}](${url})`,
       '',
       `Date: ${date}`,
       ...updateLines(book.data),
       `Publisher: ${book.data.publisher}`,
       `Role: ${book.data.role}`,
+      ...(book.data.store_urls ?? []).map((l) => `Buy (${l.label}): ${l.url}`),
       ''
     );
     if (book.data.summary) lines.push(book.data.summary, '');
@@ -242,11 +254,16 @@ export const GET = async () => {
   // Music — metadata + body
   lines.push('# Music', '', '---', '');
   for (const release of sortedMusic) {
-    const externalUrl = release.data.store_urls?.[0]?.url ?? release.data.stream_urls?.[0]?.url;
-    const url = entryUrl(`/music/${release.id}`, externalUrl);
+    const url = `${origin}/music/${release.id}`;
     const date = new Date(release.data.release_date).toISOString().split('T')[0];
 
-    lines.push(`## [${release.data.title}](${url})`, '', `Date: ${date}`, ...updateLines(release.data), `Band: ${release.data.band}`);
+    lines.push(
+      `## [${escapeMarkdownLabel(release.data.title)}](${url})`,
+      '',
+      `Date: ${date}`,
+      ...updateLines(release.data),
+      `Band: ${release.data.band}`
+    );
     if (release.data.record_label) lines.push(`Label: ${release.data.record_label}`);
     if (release.data.role) lines.push(`Role: ${release.data.role}`);
     for (const l of [...(release.data.store_urls ?? []), ...(release.data.stream_urls ?? [])]) {
@@ -262,11 +279,11 @@ export const GET = async () => {
   // AV / Courses — metadata + body
   lines.push('# Video Courses & Audio/Visual', '', '---', '');
   for (const item of sortedAv) {
-    const url = item.data.store_urls?.[0]?.url ?? `${origin}/videos/${item.id}`;
+    const url = item.data.store_urls?.[0]?.url ?? `${origin}/courses`;
     const date = new Date(item.data.publish_date).toISOString().split('T')[0];
 
     lines.push(
-      `## [${item.data.title}](${url})`,
+      `## [${escapeMarkdownLabel(item.data.title)}](${url})`,
       '',
       `Date: ${date}`,
       `Client: ${item.data.client}`,
@@ -285,7 +302,7 @@ export const GET = async () => {
     const url = game.data.store_urls?.[0]?.url ?? `${origin}/games`;
     const date = game.data.publish_date ? new Date(game.data.publish_date).toISOString().split('T')[0] : 'unknown';
 
-    lines.push(`## [${game.data.title}](${url})`, '', `Date: ${date}`);
+    lines.push(`## [${escapeMarkdownLabel(game.data.title)}](${url})`, '', `Date: ${date}`);
     if (game.data.publisher) lines.push(`Publisher: ${game.data.publisher}`);
     lines.push(`Role: ${game.data.role}`, '');
     if (game.data.summary) lines.push(game.data.summary, '');
@@ -301,7 +318,13 @@ export const GET = async () => {
     const date = new Date(event.data.start_date).toISOString().split('T')[0];
     const title = event.data.title ?? event.data.event;
 
-    lines.push(`## [${title}](${url})`, '', `Type: ${event.data.type}`, `Date: ${date}`, `Event: ${event.data.event}`);
+    lines.push(
+      `## [${escapeMarkdownLabel(title)}](${url})`,
+      '',
+      `Type: ${event.data.type}`,
+      `Date: ${date}`,
+      `Event: ${event.data.event}`
+    );
     if (event.data.venue) lines.push(`Venue: ${event.data.venue}`);
     if (event.data.slides_url) lines.push(`Slides: ${event.data.slides_url}`);
     if (event.data.video_url) lines.push(`Recording: ${event.data.video_url}`);
@@ -318,9 +341,11 @@ export const GET = async () => {
   for (const client of sortedClients) {
     const url = client.data.company_url ?? `${origin}/clients`;
 
-    lines.push(`## [${client.data.title}](${url})`, '', `Type: ${client.data.type}`);
+    lines.push(`## [${escapeMarkdownLabel(client.data.title)}](${url})`, '', `Type: ${client.data.type}`);
     if (client.data.start_date) {
-      const range = client.data.current ? `${client.data.start_date} — present` : `${client.data.start_date}${client.data.end_date ? ` — ${client.data.end_date}` : ''}`;
+      const range = client.data.current
+        ? `${client.data.start_date} — present`
+        : `${client.data.start_date}${client.data.end_date ? ` — ${client.data.end_date}` : ''}`;
       lines.push(`Engagement: ${range}`);
     }
     lines.push('');
@@ -335,7 +360,7 @@ export const GET = async () => {
   lines.push('# Gear', '', '---', '');
   for (const item of sortedGear) {
     const url = `${origin}/gear/${item.id}`;
-    lines.push(`## [${item.data.title}](${url})`, '');
+    lines.push(`## [${escapeMarkdownLabel(item.data.title)}](${url})`, '');
     const gearUpdate = updateLines(item.data);
     if (gearUpdate.length) lines.push(...gearUpdate, '');
     if (item.data.tags?.length) lines.push(`Tags: ${item.data.tags.join(', ')}`, '');
@@ -350,7 +375,7 @@ export const GET = async () => {
   lines.push('# Software', '', '---', '');
   for (const item of sortedSoftware) {
     const url = `${origin}/software/${item.id}`;
-    lines.push(`## [${item.data.title}](${url})`, '');
+    lines.push(`## [${escapeMarkdownLabel(item.data.title)}](${url})`, '');
     const softwareUpdate = updateLines(item.data);
     if (softwareUpdate.length) lines.push(...softwareUpdate, '');
     if (item.data.tags?.length) lines.push(`Tags: ${item.data.tags.join(', ')}`, '');

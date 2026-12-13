@@ -16,7 +16,7 @@ import type { ContentDetail, ContentIndex, ContentRecord, ContentTypeInfo } from
 // add a collection here and it appears in every listing, search, and tool.
 
 type Data = Record<string, unknown>;
-type Entry = { id: string; collection?: string; body?: string; data: Data };
+type Entry = { id: string; collection?: string; body?: string; rendered?: { html?: string }; data: Data };
 
 const asRecord = (value: unknown): Data | undefined =>
   value && typeof value === 'object' && !Array.isArray(value) ? (value as Data) : undefined;
@@ -191,6 +191,16 @@ const buildDetail = (def: TypeDef, entry: Entry): ContentDetail => {
   };
 };
 
+// Newest first, undated last; ties by title.
+export const byDate = (a: ContentRecord, b: ContentRecord): number =>
+  a.date && b.date
+    ? b.date.localeCompare(a.date) || a.title.localeCompare(b.title)
+    : a.date
+      ? -1
+      : b.date
+        ? 1
+        : a.title.localeCompare(b.title);
+
 const toRecord = ({ body: _body, links: _links, fields: _fields, videos: _videos, ...record }: ContentDetail): ContentRecord =>
   record;
 
@@ -203,16 +213,20 @@ const loadEntries = async (source: string): Promise<Entry[]> => {
 export interface ContentApiData {
   index: ContentIndex;
   details: Map<string, ContentDetail[]>;
+  /** Rendered body HTML by `type/id`, for the Markdown pages (src/utils/markdown-pages.ts). */
+  html: Map<string, string>;
 }
 
 let cache: Promise<ContentApiData> | undefined;
 
 const build = async (): Promise<ContentApiData> => {
   const details = new Map<string, ContentDetail[]>();
+  const html = new Map<string, string>();
   await Promise.all(
     TYPES.map(async (def) => {
       const entries = await loadEntries(def.source);
       details.set(def.slug, entries.map((entry) => buildDetail(def, entry)));
+      for (const entry of entries) if (entry.rendered?.html) html.set(`${def.slug}/${entry.id}`, entry.rendered.html);
     }),
   );
 
@@ -248,9 +262,7 @@ const build = async (): Promise<ContentApiData> => {
   );
 
   // Newest first, undated last; ties broken by title for stable output.
-  const items = TYPES.flatMap((def) => (details.get(def.slug) ?? []).map(toRecord)).sort((a, b) =>
-    a.date && b.date ? b.date.localeCompare(a.date) || a.title.localeCompare(b.title) : a.date ? -1 : b.date ? 1 : a.title.localeCompare(b.title),
-  );
+  const items = TYPES.flatMap((def) => (details.get(def.slug) ?? []).map(toRecord)).sort(byDate);
 
   const types: ContentTypeInfo[] = TYPES.map((def) => ({
     slug: def.slug,
@@ -276,6 +288,7 @@ const build = async (): Promise<ContentApiData> => {
       items,
     },
     details,
+    html,
   };
 };
 

@@ -8,6 +8,7 @@ tags:
   - Music
   - Guitar
   - MIDI
+modifiedDate: 2026-09-23
 ---
 
 A relatively affordable but good-quality MIDI guitar pickup. Thanks to Fishman for sending me a review unit.
