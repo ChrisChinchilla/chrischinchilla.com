@@ -175,3 +175,31 @@ test('listing pages take the newest past date of the entries they list', () => {
   assert.equal(lookup('/writing/blog'), '2026-02-01');
   assert.equal(lookup('/support'), undefined);
 });
+
+test('internal links to built pages get a trailing slash; everything else is left alone', async () => {
+  const { addTrailingSlashes } = await import('../src/utils/trailing-slash-links.mjs');
+  const pages = new Set(['/blog', '/blog/2023/post']);
+  const html = [
+    '<a href="/blog">',
+    '<a href="/blog/2023/post#intro">',
+    '<a href="https://chrischinchilla.com/blog?x=1">',
+    '<a href="/blog/">',
+    '<a href="/">',
+    '<a href="/blog/2023/post.md">',
+    '<a href="/old-redirected">',
+    '<a href="https://example.com/blog">',
+  ].join('');
+  assert.equal(
+    addTrailingSlashes(html, (p) => pages.has(p)),
+    [
+      '<a href="/blog/">',
+      '<a href="/blog/2023/post/#intro">',
+      '<a href="https://chrischinchilla.com/blog/?x=1">',
+      '<a href="/blog/">',
+      '<a href="/">',
+      '<a href="/blog/2023/post.md">',
+      '<a href="/old-redirected">',
+      '<a href="https://example.com/blog">',
+    ].join('')
+  );
+});

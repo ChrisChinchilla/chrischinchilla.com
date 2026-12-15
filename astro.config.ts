@@ -13,6 +13,7 @@ import { remarkReadingTime } from './src/utils/frontmatter.mjs';
 import { remarkR2Images } from './src/utils/remark-r2-images.mjs';
 import { remarkYouTube } from './src/utils/remark-youtube.mjs';
 import { rehypeSponsorSlot } from './src/utils/rehype-sponsor-slot.mjs';
+import { trailingSlashLinks } from './src/utils/trailing-slash-links.mjs';
 import { customizeSitemapItem, isCanonicalHere } from './src/utils/sitemap';
 import { SITE } from './src/config.mjs';
 
@@ -70,6 +71,8 @@ export default defineConfig({
     }),
 
     mdx(),
+
+    ...(SITE.trailingSlash ? [trailingSlashLinks()] : []),
   ],
 
   markdown: {

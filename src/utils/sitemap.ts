@@ -93,9 +93,8 @@ export function isCanonicalHere(url: string): boolean {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function customizeSitemapItem(item: any) {
-  // Extract path from URL
-  const url = new URL(item.url);
-  const path = url.pathname;
+  // Without the trailing slash, so `/blog/` is the blog index, not a post under `/blog/`.
+  const path = new URL(item.url).pathname.replace(/(.)\/$/, '$1');
 
   if (!path.includes('/tag/') && !path.includes('/page/')) applyLastmod(item, path);
 

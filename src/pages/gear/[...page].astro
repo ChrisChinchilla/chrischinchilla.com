@@ -44,10 +44,10 @@ const itemListData = {
       {page.data.map((gear) => <Gear gear={gear} />)}
     </div>
     <Pagination
-      firstPage={page.url.prev ? '/gear' : null}
+      firstPage={page.url.prev ? page.url.first : null}
       previousPage={page.url.prev ? page.url.prev : null}
       nextPage={page.url.next ? page.url.next : null}
-      lastPage={page.url.next ? `/gear/${Math.round(page.total / page.size)}` : null}
+      lastPage={page.url.next ? page.url.last : null}
       currentPage={page.currentPage}
       totalPages={Math.round(page.total / page.size)}
     />

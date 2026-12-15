@@ -20,7 +20,6 @@ import {
   SITE_CATEGORIES,
   type CategoryContentType,
   getCategoryContentTypes,
-  getCategoryTypePermalink,
   getEntryHref,
 } from '~/utils/content-categories';
 
@@ -68,7 +67,6 @@ const { page, category, contentType, totalEntries } = Astro.props as {
   totalEntries: RouteProps['totalEntries'];
 };
 
-const pageBase = getCategoryTypePermalink(category.slug, contentType.slug);
 const totalPages = Math.ceil(page.total / page.size);
 
 const meta = {
@@ -171,10 +169,10 @@ const itemListData = {
     }
 
     <Pagination
-      firstPage={page.url.prev ? pageBase : null}
+      firstPage={page.url.prev ? page.url.first : null}
       previousPage={page.url.prev ? page.url.prev : null}
       nextPage={page.url.next ? page.url.next : null}
-      lastPage={page.url.next ? `${pageBase}/${totalPages}` : null}
+      lastPage={page.url.next ? page.url.last : null}
       currentPage={page.currentPage}
       totalPages={totalPages}
     />
