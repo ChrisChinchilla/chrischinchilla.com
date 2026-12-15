@@ -40,7 +40,12 @@ export const groupTagsBySlug = (tags: string[]): Map<string, Set<string>> => {
 };
 
 /** */
-export const getCanonical = (path = ''): string | URL => new URL(path, SITE.origin);
+export const getCanonical = (path = ''): string | URL => {
+  const url = new URL(path, SITE.origin);
+  // Pages are served at `<path>/`; files (`.md`, `.xml`, …) keep their exact path.
+  if (SITE.trailingSlash && !url.pathname.endsWith('/') && !/\.[a-z0-9]+$/i.test(url.pathname)) url.pathname += '/';
+  return url;
+};
 
 /** */
 export const getPermalink = (slug = '', type = 'page'): string => {
@@ -53,10 +58,6 @@ export const getPermalink = (slug = '', type = 'page'): string => {
 
     case 'tag':
       permalink = createPath(TAG_BASE, trimSlash(slug));
-      break;
-
-    case 'post':
-      permalink = createPath(trimSlash(slug));
       break;
 
     case 'page':

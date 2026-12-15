@@ -647,6 +647,28 @@ The about, gear and software pages show the date as a visible "Updated" line; `h
 true` in frontmatter (`MarkdownLayout`) hides it but keeps `article:modified_time`. The CV uses
 it at Chris's request.
 
+### Done: trailing-slash URLs (2026-12-15)
+
+Netlify serves every page at `<path>/`, so the site now emits that form: `SITE.trailingSlash: true`
+in `src/config.mjs` drives Astro's `trailingSlash: 'always'` and `getPermalink`, and
+`getCanonical()` appends the slash (except for `/` and file paths). Internal links built by hand
+(components, old post bodies) are fixed after the build by `src/utils/trailing-slash-links.mjs`,
+which only touches `href`s whose `dist/<path>/index.html` exists. Redirect targets end in `/`
+(`[redirectsFile].ts`, `netlify.toml`, `merge-qa`). `sitemap.ts` strips the slash before
+matching paths. The content API `url` fields, `llms.txt` and `.md` paths stay slash-free. `/api/*`
+sends `X-Robots-Tag: noindex`. Details: `.claude/SEO-AEO-AUDIT.md`, "Fixed 2026-12-15".
+
+Dead internal links fixed the same day. `/podcasts` and `/newsletters` come from the Simplecast show
+notes (outside the repo), so `netlify.toml` redirects them. chipshopgame.com now redirects to an
+unrelated auction shop, so Chip Shop posts link to Wayback Machine snapshots where one exists, and
+otherwise keep the text without a link. To find dead links after a build, list internal `href`s in
+`dist/**/index.html` whose `dist/<path>/index.html` doesn't exist.
+
+Also fixed then: RSS blog post links had no `/blog/` and were all 404s (`getPermalink`'s `'post'`
+type, now removed, never added it). `search.json` builds URLs with `getPermalink`, and takes
+podcasts from the live feed instead of the stubs, most of which are empty files. Before, 350 of the
+363 podcast results had no title and six pointed at episodes that don't exist.
+
 ### Not done yet
 
 1. **Old standalone listing pages still exist in parallel** with the new dynamic route for
@@ -655,10 +677,6 @@ it at Chris's request.
    stale; those files no longer exist.
 2. **No redirects** from any old archive URLs to category-based URLs if those old routes are
    eventually removed.
-3. **Canonical URLs 301 to a trailing-slash version in production** (noted 2026-12-13, deferred by
-   Chris for later). Canonical tags, the sitemap, `llms.txt` and internal links use the no-slash
-   form, and each redirects. Details and candidate fixes: `.claude/SEO-AEO-AUDIT.md`, "Open:
-   canonical URLs redirect". Confirm with Chris before changing; it affects every public URL.
 
 3. **Newsletter issues with no links (parked 2026-12-11).** `130325`, `190225` and `310726` returned
    no bookmarks from Raindrop during the backfill, so their pages have no link list. Not checked

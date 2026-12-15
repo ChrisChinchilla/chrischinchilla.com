@@ -5,7 +5,7 @@ const CONFIG = {
 
   origin: 'https://chrischinchilla.com',
   basePathname: '/',
-  trailingSlash: false,
+  trailingSlash: true,
 
   title: 'Chris Chinchilla - Technical communicator, blogger, podcaster, streamer, game and fiction writer',
   description:

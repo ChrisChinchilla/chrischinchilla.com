@@ -65,7 +65,7 @@ if (qaMode && stub.content.trim()) {
 // Old URL: the posts glob id is the path under src/content/posts without the extension.
 const postId = qaMode ? relative(resolve(root, 'src/content/posts'), postPath).replace(/\.(md|mdx)$/, '') : '';
 const oldUrl = `/blog/${postId}`;
-const newUrl = `/podcast/${slug}`;
+const newUrl = `/podcast/${slug}/`;
 
 const transform = (body) =>
   body

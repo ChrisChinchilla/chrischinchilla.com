@@ -15,7 +15,7 @@ summary: >-
   about the idea.
 ---
 
-Last week I presented [Chip Shop](https://chipshopgame.com) at an event here in Berlin. I was woefully unprepared and just had my laptop, showing a few screens and telling people about the idea.
+Last week I presented [Chip Shop](https://web.archive.org/web/20161202045539/http://chipshopgame.com/) at an event here in Berlin. I was woefully unprepared and just had my laptop, showing a few screens and telling people about the idea.
 
 Despite that, I got some really good feedback on the game idea, the mechanics and story behind the game. It motivated me to get more done quickly and get some physical prototypes as soon as possible. People also suggested events and places I could test and promote the game at when I am ready, good to know that there is a healthy game scene locally for me to make use of and get involved with.
 
