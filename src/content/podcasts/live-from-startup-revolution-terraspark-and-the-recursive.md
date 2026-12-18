@@ -14,6 +14,9 @@ tags:
   - Energy
   - Europe
   - Events
+heroimage: /src/assets/images/tech-lounge.png
+herotext: >-
+  Live from Startup Revolution in Skopje: beaming solar power from space with TerraSpark, and building startups in Central and Eastern Europe with The Recursive.
 ---
 
 For this episode of the Tech Lounge, I bring you two interviews from the Startup Revolution AI and startup event in Skopje, North Macedonia. The first is with Jasper Deprez from TerraSpark, who are beaming power from space. Yes, you read that right, and it took me a little while to understand it, but it's fascinating once you do. The second is with Kristiana from [The Recursive](https://www.therecursive.com), an online publication covering startups and tech in Central and Eastern Europe, about what it's like to build a company in the Balkans and the regions around it. This episode was sponsored by [EurekaMind](https://go.chrischinchilla.com/eurekamind), a pocket-sized AI voice recorder with a physical record button that I took with me on a lot of my travels this year. This is a condensed Q&A of our conversations.

@@ -13,14 +13,13 @@ tags:
 summary: >-
   I ran Documentation.AI's free Agent Readiness Score against the docs for Ollama, React, OpenTofu and OpenTelemetry, and against my own site, to see what makes documentation easier for AI agents to read and where common sites fall short.
 youtubeId: IkecZilLLi8
-image: /articles/documentation-ai-agent-score-chinchilla.png
 ---
 
 I've worked in technical documentation for most of my career. Like many people in tech, AI has changed my work a lot, from how I create documentation to who I create it for. I'm mostly fine with that, as it gives me a chance to explore ideas I've been thinking about for a while.
 
-One of those ideas is how to make documentation easier for AI tools and agents to consume. There are now several tools that measure this, but where do you start, and how do you know where your documentation stands? In this post I try [Documentation.AI's Agent Readiness Score](https://documentation.ai/agent-score) against a few open source documentation sites, and look at common pitfalls and fixes.
+One of those ideas is how to make documentation easier for AI tools and agents to consume. There are now several tools that measure this, but where do you start, and how do you know where your documentation stands? In this post I try [Documentation.AI's Agent Readiness Score](https://go.chrischinchilla.com/documentationai) against a few open source documentation sites, and look at common pitfalls and fixes.
 
-Documentation.AI sponsored the video this post is based on. %% TODO: confirm how you want the sponsorship disclosure worded %%
+> Documentation.AI sponsored the video this post is based on.
 
 ## How the score works
 
@@ -75,7 +74,7 @@ For fun, I also tried my own site. It's not documentation, but I've [added a lot
 
 The report gives you prompts to help fix each issue, and I've used them to make changes since I recorded the video. Listing pages now have Markdown versions at their URL plus `.md`, such as [`/blog.md`](/blog.md), and each section has its own smaller `llms.txt`, such as [`/blog/llms.txt`](/blog/llms.txt). %% TODO: re-run the scan and add the new score, plus any other fixes you made %%
 
-## What I'm taking away from this
+## My takeaways
 
 A few patterns came up across all the sites:
 
@@ -85,6 +84,6 @@ A few patterns came up across all the sites:
 - Publish a sitemap and add "last changed" dates to pages.
 - Consider extras like an MCP server, `llms-full.txt` and agent skills.
 
-I'm working on a new website that collects the practices I've picked up working on large documentation projects over the past few months. I wrote a few posts years ago about making content more palatable to AI tools, but a lot has changed since then. %% TODO: add a link to the new website when it launches %%
+I'm working on a new website that collects the practices I've picked up working on large documentation projects over the past few months. I wrote a few posts years ago about making content more palatable to AI tools, but a lot has changed since then. Watch this space for updates.
 
 If you want to check your own documentation, the [Agent Readiness Score](https://documentation.ai/agent-score) is free to run.
