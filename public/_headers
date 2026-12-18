@@ -17,6 +17,11 @@
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
 
+# The JSON content API (src/utils/content-api.ts) is linked from every page's "Open with AI" menu:
+# keep it out of search indexes.
+/api/*
+  X-Robots-Tag: noindex
+
 # Agent Skills discovery (src/utils/agent-skills.ts): open to browser-based agents, and advertised
 # on every response.
 /.well-known/agent-skills/*

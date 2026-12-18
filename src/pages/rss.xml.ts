@@ -25,7 +25,7 @@ export const GET = async () => {
   // rather than periodically published content).
   const allItems = [
     ...posts.map((post) => ({
-      link: getPermalink(post.id, 'post'),
+      link: getPermalink(`/blog/${post.id}`),
       title: post.data.title,
       description: post.data.summary,
       pubDate: new Date(post.data.publishDate),

@@ -361,11 +361,19 @@ of 2,373 built pages (all but 404, and `/videos` only in offline builds). Mechan
 maintenance: CLAUDE.md, "Last-modified date on every page". Netlify sends no `Last-Modified`
 header for static pages; not added, since the in-page dates cover it.
 
-**Open: canonical URLs redirect.** Production 301-redirects every path without a trailing slash
-to the slash version (e.g. `/blog/2025/30-years-mysql` → `/blog/2025/30-years-mysql/`), but the
-site is configured for no trailing slash: canonical tags, the sitemap, `llms.txt` and internal
-links all use the no-slash form, so each of those URLs is a redirect. Likely Netlify's
-pretty-URL handling of `dist/<path>/index.html`; candidate fixes are `build.format: 'file'` in
-`astro.config.ts` (emits `<path>.html`) or switching the site to trailing slashes. Not changed
-yet: it affects every public URL, so decide deliberately and check on a deploy preview.
+**Fixed 2026-12-15: canonical URLs redirected.** Production 301-redirects every path without a
+trailing slash to the slash version (Netlify pretty URLs over `dist/<path>/index.html`), while the
+site emitted the no-slash form everywhere, so every canonical and sitemap URL was a redirect and
+the slash page's canonical pointed back at it: a loop. Search Console (export to 2026-12-11)
+showed 829 "Page with redirect", 1,188 "Crawled - currently not indexed", and indexed pages down
+from 1,253 (2026-09-18) to 944. Fix: `SITE.trailingSlash: true` (Astro `trailingSlash: 'always'`,
+`getPermalink`, sitemap), `getCanonical()` adds the slash (canonicals, JSON-LD, share links,
+breadcrumbs), pagination uses Astro's `page.url.first`/`last`, `_redirects` and `netlify.toml`
+targets end in `/`, and `src/utils/trailing-slash-links.mjs` (an `astro:build:done` step) adds the
+slash to internal `href`s that point at a built page, which catches hand-built links in components
+and old post bodies. Left without a slash on purpose: the content API `url` fields, `llms.txt`
+and the `.md` versions (agent-facing, `noindex`; `.md` paths are derived from the no-slash form).
+The JSON API (`/api/*`) now sends `X-Robots-Tag: noindex` (`public/_headers`), as the `.md`
+pages do. Watch Search Console over the following weeks: "Page with redirect" should fall as
+Google recrawls.
 

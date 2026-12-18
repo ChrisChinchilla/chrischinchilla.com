@@ -1,5 +1,5 @@
 ---
-import { SITE } from '~/config.mjs';
+import { getCanonical } from '~/utils/permalinks';
 
 export interface BreadcrumbItem {
   label: string;
@@ -20,7 +20,7 @@ const breadcrumbSchema = {
     '@type': 'ListItem',
     position: index + 1,
     name: item.label,
-    item: item.href ? new URL(item.href, SITE.origin).toString() : undefined,
+    item: item.href ? getCanonical(item.href).toString() : undefined,
   })),
 };
 ---

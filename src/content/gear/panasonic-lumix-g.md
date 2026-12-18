@@ -9,4 +9,4 @@ tags:
 modifiedDate: 2026-08-25
 ---
 
-Bought from the wonderful [mpb.com](https://www.mpb.com), I have a second-hand Panasonic Lumix G7 mirrorless camera as my main camera, connected to an [Elgato Cam Link 4K](/gear/elgato-cam-link-4k). Getting used to using a "proper" camera and optimising the correct settings for capture has and is still taking me some time. I think the last time I had such a device was a Nikon D90 a long time ago.
+Bought from the wonderful [mpb.com](https://www.mpb.com), I have a second-hand Panasonic Lumix G7 mirrorless camera as my main camera, connected to an [Elgato Cam Link 4K](/gear/elgato-4k-capture-card/). Getting used to using a "proper" camera and optimising the correct settings for capture has and is still taking me some time. I think the last time I had such a device was a Nikon D90 a long time ago.

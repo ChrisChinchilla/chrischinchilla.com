@@ -21,7 +21,7 @@ The main reason for a lack of small posts on the progress of Chip Shop is that b
 
 ## New and Improved Cards
 
-We have added a lot of [new cards](https://chipshopgame.com/cards/) but also spent time fleshing out the existing ones with flavour text, images, legal information and removing as much extraneous text as possible. I have always wanted the game to be as un-reliant on text as possible to allow for simpler translation and understanding for non-English speakers. This is hard work and the process is not complete, but we're getting there. We have accomplished this through the '[concepts](https://chipshopgame.com/manual/)' concept(!) and eventually these will be replaced with icons.
+We have added a lot of [new cards](https://web.archive.org/web/20160712014029/http://chipshopgame.com:80/cards/) but also spent time fleshing out the existing ones with flavour text, images, legal information and removing as much extraneous text as possible. I have always wanted the game to be as un-reliant on text as possible to allow for simpler translation and understanding for non-English speakers. This is hard work and the process is not complete, but we're getting there. We have accomplished this through the '[concepts](https://web.archive.org/web/20161011010356/http://chipshopgame.com/manual/)' concept(!) and eventually these will be replaced with icons.
 
 ## Printing Cards
 

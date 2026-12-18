@@ -81,10 +81,10 @@ const itemListData = {
     </div>
 
     <Pagination
-      firstPage={page.url.prev ? '/podcast' : null}
+      firstPage={page.url.prev ? page.url.first : null}
       previousPage={page.url.prev ? page.url.prev : null}
       nextPage={page.url.next ? page.url.next : null}
-      lastPage={page.url.next ? `/podcast/${Math.round(page.total / page.size)}` : null}
+      lastPage={page.url.next ? page.url.last : null}
       currentPage={page.currentPage}
       totalPages={Math.round(page.total / page.size)}
     />
