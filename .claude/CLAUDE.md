@@ -579,6 +579,10 @@ playlist, the old `/videos/<slug>-<id>` URL can't be rebuilt from a title, so th
 
 `src/content/posts/2026/parachute-backup-icloud.md`, written from the YouTube auto-captions of `GHz75jmPrGk` (set as `youtubeId`, with `src/data/videos/GHz75jmPrGk.json` and `.transcript.md`, `transcriptSource: auto-generated`, raw captions including the "Christian Chiller" name errors). Parachute, Backblaze and Time Machine are not in `support.json`, so there are no go links. Fact-checked against parachuteapps.com, the App Store listings and Backblaze/Apple docs (price, Optimize Storage, mirror mode, iOS 26.5 caveat added). Open item is a `%% TODO %%` to check Backblaze really backs up Chris's iCloud Drive files, plus `image` points to a placeholder (`/articles/parachute-backup-chinchilla.png`) that does not exist yet and a provisional `publishDate`. Posts have no draft flag, so it publishes if pushed as-is. Prettier could not run from the sandbox VM (macOS native binding), so run `npm run format:check` locally.
 
+### Done: Documentation.AI Agent Readiness Score draft post from video (2026-12-17)
+
+`src/content/posts/2026/documentation-ai-agent-readiness-score.md`, written from the Descript project "Documentation.AI" transcript of `IkecZilLLi8` (set as `youtubeId`, with `src/data/videos/IkecZilLLi8.json`; no transcript file stored, and the JSON `title` is a placeholder because the YouTube title was still "1080p 23 98" on 2026-12-17). The video is sponsored by Documentation.AI, so the post has a disclosure line. Scoring facts (AFDocs standard, A+ to F scale, F cap without `llms.txt`) checked against https://documentation.ai/agent-score. Open items are `%% TODO %%` comments (disclosure wording, re-run the scan on Chris's site and add the new score, since he has fixed issues since recording, link to his upcoming docs website), plus a placeholder `image` and provisional `publishDate`. Posts have no draft flag, so it publishes if pushed as-is.
+
 ### Done: newsletter links live in the issue files (2026-12-11)
 
 `/newsletter/<id>` no longer fetches from Raindrop at build. `npm run newsletter-links -- <id>`
@@ -653,7 +657,14 @@ Netlify serves every page at `<path>/`, so the site now emits that form: `SITE.t
 in `src/config.mjs` drives Astro's `trailingSlash: 'always'` and `getPermalink`, and
 `getCanonical()` appends the slash (except for `/` and file paths). Internal links built by hand
 (components, old post bodies) are fixed after the build by `src/utils/trailing-slash-links.mjs`,
-which only touches `href`s whose `dist/<path>/index.html` exists. Redirect targets end in `/`
+which only touches `href`s whose `dist/<path>/index.html` exists. `astro dev` has no `dist`, so
+the same file adds a dev-server middleware that 301s slash-less page URLs to the slash form, like
+Netlify (skips `/api`, `/mcp`, `/_astro`, `/.well-known` and paths with a file extension); without
+it every hand-built link shows Astro's "trailingSlash is always" notice in dev. It redirects
+rather than rewriting the HTML response, because wrapping `res.write`/`res.end` hung the dev
+server. It is a Vite `configureServer` post-hook that unshifts onto the stack, because Astro puts its
+own dev trailing-slash 404 at the very front in a post-hook (a plain `astro:server:setup`
+middleware never runs). Restart the dev server after editing it. Redirect targets end in `/`
 (`[redirectsFile].ts`, `netlify.toml`, `merge-qa`). `sitemap.ts` strips the slash before
 matching paths. The content API `url` fields, `llms.txt` and `.md` paths stay slash-free. `/api/*`
 sends `X-Robots-Tag: noindex`. Details: `.claude/SEO-AEO-AUDIT.md`, "Fixed 2026-12-15".

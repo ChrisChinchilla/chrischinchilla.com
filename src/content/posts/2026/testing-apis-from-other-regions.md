@@ -26,15 +26,11 @@ Here is a practical setup for running the same tests from different countries, w
 
 It helps to list what you expect to vary before you start testing. A typical list looks something like this:
 
-Localisation. Language selection based on IP or Accept-Language, date and number formats, currency symbols.
-
-Pricing and availability. Regional price lists, tax display and products that only exist in some markets.
-
-Legal and consent flows. Cookie banners and consent prompts that appear for visitors in some jurisdictions and not others.
-
-Infrastructure. Which CDN edge serves the request, which origin a geo-aware load balancer picks and how long each hop takes.
-
-Redirects. Country subdomains or paths such as /de/ and /fr/ that some sites apply automatically.
+- Localisation. Language selection based on IP or Accept-Language, date and number formats, currency symbols.
+- Pricing and availability. Regional price lists, tax display and products that only exist in some markets.
+- Legal and consent flows. Cookie banners and consent prompts that appear for visitors in some jurisdictions and not others.
+- Infrastructure. Which CDN edge serves the request, which origin a geo-aware load balancer picks and how long each hop takes.
+- Redirects. Country subdomains or paths such as /de/ and /fr/ that some sites apply automatically.
 
 Each item on that list is something you can assert in a test. The missing piece is making the request come from the right place.
 
@@ -74,13 +70,10 @@ Keep the country code in the job name and in your test reports. When a test fail
 
 Region-aware tests get brittle quickly if you hard-code too much. A few habits help:
 
-Assert on structure and key values, not whole page snapshots. "The price element shows a yen symbol" ages better than a full HTML diff.
-
-Keep expected values in a per-region fixture file instead of scattered through the tests.
-
-Separate "this region should see X" tests from general functional tests, so a translation update does not break your checkout suite.
-
-Log the exit IP and country for every run. When something odd happens, you will want to rule out the proxy first.
+- Assert on structure and key values, not whole page snapshots. "The price element shows a yen symbol" ages better than a full HTML diff.
+- Keep expected values in a per-region fixture file instead of scattered through the tests.
+- Separate "this region should see X" tests from general functional tests, so a translation update does not break your checkout suite.
+- Log the exit IP and country for every run. When something odd happens, you will want to rule out the proxy first.
 
 ## Measuring latency honestly
 
