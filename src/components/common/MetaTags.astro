@@ -9,21 +9,28 @@ import { getMarkdownPages } from '~/utils/markdown-pages';
 import { markdownPath } from '~/utils/markdown-listing';
 import { getListingModifiedDate } from '~/utils/page-dates';
 
+import blogDefault from '~/assets/images/defaults/blog-chinchilla.jpg';
+import bookDefault from '~/assets/images/defaults/book-chinchilla.jpg';
+import gameDefault from '~/assets/images/defaults/game-chinchilla.jpg';
+
 import Fonts from '~/components/common/Fonts.astro';
 
 export interface Props extends MetaSEO {
   dontUseTitleTemplate?: boolean;
 }
 
-const defaultImage = SITE.defaultImage
-  ? (
-      await getImage({
-        src: SITE.defaultImage,
-        alt: 'Default image',
-        width: 1200,
-        height: 628,
-      })
-    ).src
+// Fallback chain for share previews: the page's own image, then its content type's
+// default, then the site default (the chinchilla head). Only the first segment decides the type.
+const TYPE_DEFAULTS: Record<string, ImageMetadata> = {
+  blog: blogDefault,
+  stories: blogDefault,
+  books: bookDefault,
+  games: gameDefault,
+};
+const typeDefault = TYPE_DEFAULTS[Astro.url.pathname.split('/')[1] ?? ''];
+const fallbackSource = typeDefault ?? SITE.defaultImage;
+const defaultImage = fallbackSource
+  ? (await getImage({ src: fallbackSource, alt: 'Default image', width: 1200, height: 630, format: 'jpg' })).src
   : '';
 // Optional setting that config.mjs doesn't define yet.
 const { googleSiteVerificationId } = SITE as typeof SITE & { googleSiteVerificationId?: string };

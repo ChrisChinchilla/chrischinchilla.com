@@ -1,4 +1,4 @@
-import defaultImage from './assets/images/default.png';
+import defaultImage from './assets/images/og-default.png';
 
 const CONFIG = {
   name: 'Chris Chinchilla',
