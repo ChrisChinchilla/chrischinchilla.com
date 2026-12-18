@@ -35,6 +35,11 @@
   status = 301
 
 [[redirects]]
+  from = "/podcast/live-from-startup-revolution-terraspark-and-the-recursive"
+  to = "/podcast/beaming-power-from-space-and-tech-in-central-europe/"
+  status = 301
+
+[[redirects]]
   from = "/software/task-overboard"
   to = "/software/task-bag/"
   status = 301

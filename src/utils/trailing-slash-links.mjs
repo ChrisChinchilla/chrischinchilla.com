@@ -23,10 +23,41 @@ const htmlFiles = (dir) =>
     return entry.name.endsWith('.html') ? [full] : [];
   });
 
+// Dev has no built pages to check, so guess: skip files and paths that are not pages.
+const DEV_NON_PAGE = /^\/(api|mcp|_astro|_image|@|src|node_modules|\.well-known)(\/|$)|\.[a-z0-9]+$/i;
+const devPageExists = (pathname) => !DEV_NON_PAGE.test(pathname);
+
+const redirectToSlash = (req, res, next) => {
+  const [pathname, query = ''] = (req.url ?? '').split(/\?(.*)/s);
+  if (req.method !== 'GET' || pathname.endsWith('/') || !devPageExists(pathname)) return next();
+  res.statusCode = 301;
+  res.setHeader('Location', `${pathname}/${query ? `?${query}` : ''}`);
+  res.end();
+};
+
 /** Astro integration: runs `addTrailingSlashes` over every built HTML file. */
 export const trailingSlashLinks = () => ({
   name: 'trailing-slash-links',
   hooks: {
+    // `astro dev` has no build pass, so hand-built links lack the slash and Astro 404s them with
+    // its "trailingSlash is always" notice. Redirect them like Netlify does instead. Astro puts its
+    // own check at the very front of the stack in a post-hook, so ours must be a post-hook from a
+    // later plugin to land in front of it. (Patching the response stream instead hung the server.)
+    'astro:config:setup': ({ command, updateConfig }) => {
+      if (command !== 'dev') return;
+      updateConfig({
+        vite: {
+          plugins: [
+            {
+              name: 'trailing-slash-redirect',
+              configureServer: (server) => () => {
+                server.middlewares.stack.unshift({ route: '', handle: redirectToSlash });
+              },
+            },
+          ],
+        },
+      });
+    },
     'astro:build:done': ({ dir, logger }) => {
       const root = fileURLToPath(dir);
       const pageExists = (pathname) => {

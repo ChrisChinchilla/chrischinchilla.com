@@ -657,7 +657,14 @@ Netlify serves every page at `<path>/`, so the site now emits that form: `SITE.t
 in `src/config.mjs` drives Astro's `trailingSlash: 'always'` and `getPermalink`, and
 `getCanonical()` appends the slash (except for `/` and file paths). Internal links built by hand
 (components, old post bodies) are fixed after the build by `src/utils/trailing-slash-links.mjs`,
-which only touches `href`s whose `dist/<path>/index.html` exists. Redirect targets end in `/`
+which only touches `href`s whose `dist/<path>/index.html` exists. `astro dev` has no `dist`, so
+the same file adds a dev-server middleware that 301s slash-less page URLs to the slash form, like
+Netlify (skips `/api`, `/mcp`, `/_astro`, `/.well-known` and paths with a file extension); without
+it every hand-built link shows Astro's "trailingSlash is always" notice in dev. It redirects
+rather than rewriting the HTML response, because wrapping `res.write`/`res.end` hung the dev
+server. It is a Vite `configureServer` post-hook that unshifts onto the stack, because Astro puts its
+own dev trailing-slash 404 at the very front in a post-hook (a plain `astro:server:setup`
+middleware never runs). Restart the dev server after editing it. Redirect targets end in `/`
 (`[redirectsFile].ts`, `netlify.toml`, `merge-qa`). `sitemap.ts` strips the slash before
 matching paths. The content API `url` fields, `llms.txt` and `.md` paths stay slash-free. `/api/*`
 sends `X-Robots-Tag: noindex`. Details: `.claude/SEO-AEO-AUDIT.md`, "Fixed 2026-12-15".
