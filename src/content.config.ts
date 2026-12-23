@@ -325,6 +325,9 @@ const gear = defineCollection({
       current: z.boolean().optional(),
       // Supports: local imports, full URLs, or R2 paths (e.g., "gear/image.jpg")
       image: z.union([z.string(), image()]).optional(),
+      // Hero carousel properties
+      herotext: z.string().optional(),
+      heroimage: z.union([z.string(), image()]).optional(),
     }),
 });
 
