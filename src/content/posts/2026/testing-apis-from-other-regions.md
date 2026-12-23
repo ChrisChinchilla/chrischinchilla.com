@@ -14,6 +14,9 @@ tags:
 summary: >-
   A practical setup for testing APIs and web apps from different countries with HTTP proxies, curl and per-region CI jobs, plus tips for stable assertions.
 image: articles/api-testing.jpg
+heroimage: articles/api-testing.jpg
+herotext: >-
+  How I test APIs and web apps from other countries with proxies, curl and per-region CI jobs, without rebuilding my toolchain.
 ---
 
 Most of us test our APIs and web apps from exactly one place: the machine on our desk, or a CI runner in whichever cloud region the company picked years ago. That covers a lot of bugs. It misses the ones that only appear when a request arrives from somewhere else.
