@@ -22,6 +22,10 @@ Design and file map: see "Done: podcast Q&A merged into episode pages" in `.clau
 
 0i. **Mike McQuaid (OSS Resistance) Q&A written straight into the stub** (2026-12-11), from an attached transcript. Video `KcZ91eVmPxQ` added to the ignore list, with `oldVideoPath`. Check the ossresistance.com link.
 
+0j. **Sharath Narayana (Sanas) Q&A written straight into the stub** (2026-12-23), from an attached transcript with many ASR errors (Sanas, Observe.AI, co-founder names and Wyndham checked online). No YouTube video found; if one exists add its ID to `src/data/video-matching-ignore.json`. Left out: the first investor and their fund (names garbled in the transcript).
+
+0k. **Thede Loder (Rewarded Interest) Q&A written straight into the stub** (2026-12-23), from an attached transcript with ASR errors (guest's name, Boxbe, CMAID and Consent-O-Matic checked online). The Simplecast episode description spells the guest "Thede Loader"; it should be "Loder". No YouTube video found; if one exists add its ID to `src/data/video-matching-ignore.json`.
+
 1. **Migrate the remaining Q&A posts by hand.** Per post: `npm run merge-qa -- <post-file> <podcast-slug>`
    (dry run), then `npm run merge-qa:apply -- ...`. If the episode has a YouTube video, add its ID to
    `src/data/video-matching-ignore.json`. The stub filename must equal the slugified feed title.
