@@ -5,7 +5,7 @@ import matter from 'gray-matter';
 
 const DAY = 864e5;
 const now = Date.now();
-const dateKeys = ['start_date', 'publishDate', 'publish_date', 'release_date', 'date'];
+const dateKeys = ['start_date', 'publishDate', 'publish_date', 'release_date', 'date', 'modifiedDate'];
 const walk = (dir) =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(join(dir, e.name)) : /\.mdx?$/.test(e.name) ? [join(dir, e.name)] : []
@@ -14,7 +14,7 @@ const walk = (dir) =>
 const items = [];
 const newsletters = [];
 const unfeaturedUpcoming = [];
-for (const type of ['posts', 'books', 'events', 'podcasts', 'newsletters', 'stories', 'music', 'games']) {
+for (const type of ['posts', 'books', 'events', 'podcasts', 'newsletters', 'stories', 'music', 'games', 'gear']) {
   for (const file of walk(`src/content/${type}`)) {
     const { data } = matter(readFileSync(file, 'utf8'));
     const key = dateKeys.find((k) => data[k]);

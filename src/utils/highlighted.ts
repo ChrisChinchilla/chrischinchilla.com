@@ -47,10 +47,10 @@ const mapToHighlightedItem = (
   };
 };
 
-/** All content (posts, books, events, podcasts, newsletters, stories, music, games) flagged
+/** All content (posts, books, events, podcasts, newsletters, stories, music, games, gear) flagged
  * for highlighting via `herotext` + `heroimage` frontmatter, newest first. */
 export const findHighlightedItems = async (): Promise<Array<HighlightedItem>> => {
-  const [posts, books, events, podcasts, newsletters, stories, music, games] = await Promise.all([
+  const [posts, books, events, podcasts, newsletters, stories, music, games, gear] = await Promise.all([
     getCollection('posts'),
     getCollection('books'),
     getCollection('events'),
@@ -59,6 +59,7 @@ export const findHighlightedItems = async (): Promise<Array<HighlightedItem>> =>
     getCollection('stories'),
     getCollection('music'),
     getCollection('games'),
+    getCollection('gear'),
   ]);
 
   const items = [
@@ -70,6 +71,8 @@ export const findHighlightedItems = async (): Promise<Array<HighlightedItem>> =>
     ...stories.map((story) => mapToHighlightedItem(story, 'stories', 'date')),
     ...music.map((release) => mapToHighlightedItem(release, 'music', 'release_date')),
     ...games.map((game) => mapToHighlightedItem(game, 'games', 'publish_date', true)),
+    // Gear has no publish date; its last substantive edit is the closest equivalent.
+    ...gear.map((item) => mapToHighlightedItem(item, 'gear', 'modifiedDate')),
   ].filter((item): item is HighlightedItem => item !== null);
 
   return items.sort((a, b) => {
