@@ -1,5 +1,5 @@
 ---
-type: organizing
+type: organising
 title: Automating and testing documentation
 event: tcworld conference 2019
 venue: ICS Stuttgart

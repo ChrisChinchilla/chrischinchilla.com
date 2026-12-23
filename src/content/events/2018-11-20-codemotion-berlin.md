@@ -1,5 +1,5 @@
 ---
-type: organizing
+type: organising
 title: the Kauri project
 event: Codemotion Berlin
 venue: 'Schönhauser Allee 36, Berlin, 10435'

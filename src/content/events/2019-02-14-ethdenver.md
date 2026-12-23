@@ -1,5 +1,5 @@
 ---
-type: organizing
+type: organising
 title: the Kauri project
 event: ETHDenver
 venue: 'The Sports Castle, 1000 N Broadway, Denver, CO 80203'

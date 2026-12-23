@@ -1,5 +1,5 @@
 ---
-type: organizing
+type: organising
 title: the Kauri project
 event: Revision
 venue: 'Kraftwerk, Köpenicker Str. 70, 10179 Berlin'

@@ -1,5 +1,5 @@
 ---
-type: organizing
+type: organising
 event: Write the Docs EU
 start_date: 2018-09-09T00:00:00.000Z
 end_date: 2018-09-11T00:00:00.000Z

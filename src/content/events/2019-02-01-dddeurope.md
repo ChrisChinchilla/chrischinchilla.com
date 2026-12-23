@@ -1,5 +1,5 @@
 ---
-type: organizing
+type: organising
 title: Event Store
 event: DDD Europe
 venue: Amsterdam

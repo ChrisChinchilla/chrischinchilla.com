@@ -273,9 +273,9 @@ const generateEventListSchema = (data: any) => {
       eventStatus: 'https://schema.org/EventScheduled',
       image,
       organizer: {
-        '@type': event.type === 'organizing' ? 'Person' : 'Organization',
-        name: event.type === 'organizing' ? SITE.name : event.organizerName || event.name,
-        url: event.type === 'organizing' ? SITE.origin : eventUrl,
+        '@type': event.type === 'organising' ? 'Person' : 'Organization',
+        name: event.type === 'organising' ? SITE.name : event.organizerName || event.name,
+        url: event.type === 'organising' ? SITE.origin : eventUrl,
       },
       performer: {
         '@type': 'Person',

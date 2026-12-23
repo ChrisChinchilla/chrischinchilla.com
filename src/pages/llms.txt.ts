@@ -195,7 +195,7 @@ export const GET = async () => {
   for (const event of sortedEvents) {
     const url = event.data.pres_url ?? `${origin}/events`;
     const label =
-      event.data.type === 'speaking' ? ' (speaking)' : event.data.type === 'organizing' ? ' (organizing)' : '';
+      event.data.type === 'speaking' ? ' (speaking)' : event.data.type === 'organising' ? ' (organising)' : '';
     lines.push(formatLink(`${event.data.title ?? event.data.event}${label}`, url, event.data.summary));
   }
   lines.push('');

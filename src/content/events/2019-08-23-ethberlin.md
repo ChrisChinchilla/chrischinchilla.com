@@ -1,5 +1,5 @@
 ---
-type: organizing
+type: organising
 event: ETHBerlin
 venue: Factory Berlin Goerlitzer Park
 pres_url: 'https://ethberlinzwei.com/'

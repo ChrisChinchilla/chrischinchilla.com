@@ -19,7 +19,7 @@ Events have no individual pages. Each one appears in full in `events.md`.
 
 Each event in `events.md` is a `##` heading with a list of fields, a short description and links:
 
-- `type`: `speaking` (a talk or workshop he gives), `organizing` (an event or meetup he runs),
+- `type`: `speaking` (a talk or workshop he gives), `organising` (an event or meetup he runs),
   `gming` (a tabletop game he runs as game master), `attending`, or `volunteering`.
 - `start_date` and `end_date` (ISO dates), `venue`.
 - Links: `Presentation` (event or talk page), `Slides`, `Video` (recording) and `Related post`,

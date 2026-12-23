@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon/components';
 import { buildEventIcs } from '~/utils/ics';
 
 export interface Props {
-  type: 'speaking' | 'attending' | 'organizing' | 'volunteering' | 'gming';
+  type: 'speaking' | 'attending' | 'organising' | 'volunteering' | 'gming';
   title?: string;
   event: string;
   summary?: string;
@@ -41,7 +41,7 @@ const eventDate = new Date(start_date);
 const eventFormat = currentDate < eventDate ? 'opacity-100' : 'opacity-45';
 
 const TYPE_LABELS: Partial<Record<Props['type'], string>> = {
-  organizing: 'Organizing',
+  organising: 'Organising',
   speaking: 'Speaking',
   volunteering: 'Volunteering',
   gming: 'Game master',

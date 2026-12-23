@@ -1,5 +1,5 @@
 ---
-type: organizing
+type: organising
 title: your ideas and projects
 event: We are developers congress 2024
 start_date: 2025-07-10T12:20:00.000Z

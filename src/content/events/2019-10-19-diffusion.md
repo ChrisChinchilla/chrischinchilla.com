@@ -1,5 +1,5 @@
 ---
-type: organizing
+type: organising
 title: Building a Web3 future
 event: Diffusion
 venue: 'Factory Görlitzer park, Berlin'
