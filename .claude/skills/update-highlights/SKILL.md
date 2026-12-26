@@ -38,7 +38,7 @@ last, and an old one counts as a throwback).
        One or two sentences in Chris's voice (first person, British spelling).
      ```
 5. Run the check again until it reports `Home highlights check: OK`.
-6. Don't commit. Summarise what was added and removed, and why, for Chris.
+6. Don't commit without asking. Summarise what was added and removed, and why, for Chris.
 
 ## Choosing items
 
