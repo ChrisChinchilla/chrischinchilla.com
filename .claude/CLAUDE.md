@@ -28,9 +28,7 @@ Markdown negotiation Edge Function, listing links and the Agent Skills index, an
 
 ## Git workflow
 
-Never run `git commit` or `git push` in this repo, even if asked to as part of a larger
-task — the user handles committing and pushing themselves. Leave changes staged/unstaged
-in the working tree and say so; don't create commits on their behalf.
+Never run `git commit` or `git push` in this repo without asking, and when you do, sign commits as Chris Chinchilla (chris@chrischinchilla.com) not as Claude.
 
 ## Accessibility
 

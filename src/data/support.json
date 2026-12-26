@@ -212,6 +212,15 @@
     "affiliate_link": "https://go.chrischinchilla.com/eurekamind"
   },
   {
+    "slug": "backdrop",
+    "title": "Live wallpapers for your Mac",
+    "cta": "Try Backdrop",
+    "section": "affiliate",
+    "image": "affiliate/backdrop.png",
+    "description": "Backdrop brings your Mac desktop and lock screen to life with 4K video wallpapers. Choose from thousands of community creations or make your own from your videos.",
+    "affiliate_link": "https://go.chrischinchilla.com/backdrop"
+  },
+  {
     "slug": "ko-fi",
     "name": "Support me on Ko-fi",
     "section": "core",
