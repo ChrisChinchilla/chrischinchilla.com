@@ -1,0 +1,17 @@
+# Manual redirects, in Netlify/Cloudflare `_redirects` syntax: `<from> <to> [status]` (default 301).
+# src/pages/[redirectsFile].ts adds these to the generated dist/_redirects, which both hosts read.
+# The generator adds the trailing-slash twin automatically. Don't redirect a path that is a real page
+# (e.g. /support): Netlify's unforced rules skip existing pages, but Cloudflare redirects always win.
+# (A `/support /contact/` rule used to live in netlify.toml; it never fired, so it was dropped.)
+
+/blog/2024/6-tools-running-windows-linus-macos/ /blog/2024/6-tools-running-windows-linux-macos/ 301
+/blog/2026/vale-mcp-0-3-1 /blog/2026/vale-tools-december-2026/ 301
+/blog/2026/obsidian-vale-2-3-0 /blog/2026/vale-tools-december-2026/ 301
+/blog/2026/vale-vscode-1-6-0 /blog/2026/vale-tools-december-2026/ 301
+/blog/2026/cybersecurity-dark-wolf /podcast/punk-rock-cybersecurity-with-brian-panarello-of-dark-wolf/ 301
+/blog/2026/next-app-devcon /podcast/the-worlds-largest-conference-for-mobile-developers-with-greg-fawson/ 301
+/podcast/live-from-startup-revolution-terraspark-and-the-recursive /podcast/beaming-power-from-space-and-tech-in-central-europe/ 301
+/software/task-overboard /software/task-bag/ 301
+# Old section URLs still linked from the Simplecast show notes (the podcast feed, outside this repo).
+/podcasts /podcast/ 301
+/newsletters /newsletter/ 301

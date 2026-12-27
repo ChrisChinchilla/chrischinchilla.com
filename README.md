@@ -93,7 +93,7 @@ Site configuration is managed in `src/config.mjs`, including:
 
 ## Deployment
 
-The site is automatically deployed to Netlify when changes are pushed to the main branch.
+The site is deployed to Netlify when changes are pushed to the main branch. A Cloudflare Workers (Static Assets) setup is being prototyped: see `wrangler.jsonc`, `worker/index.ts` and `.claude/CLOUDFLARE-MIGRATION.md`. Local commands: `npm run cf:dev`, `npm run cf:dry-run`, `npm run cf:deploy`.
 
 ## License
 

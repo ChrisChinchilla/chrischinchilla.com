@@ -213,8 +213,18 @@ removed because nothing configured it; re-add deliberately if wanted.
 its default Node, which is older than Astro requires (`>=22.23.4`, mirrored in `package.json`
 `engines`), and the build fails there while passing locally.
 
-Netlify, building on push to `main` (`netlify.toml` — esbuild bundler, plus two path
-redirects). `netlify/functions/scheduled-deploy.js` is unrelated to normal deploys: a
+**Cloudflare migration (prototype, branch only):** `wrangler.jsonc` + `worker/index.ts` run the
+same site as a Cloudflare Worker with Static Assets; Netlify files stay until cutover. Design,
+verification and the cutover checklist are in `.claude/CLOUDFLARE-MIGRATION.md`. Things that now
+span both hosts: the `/mcp` server is shared code (`src/shared/mcp-handler.ts`), the Markdown
+negotiation is done on Cloudflare by Transform Rules (untested, see the migration doc), and **redirects** come from one generated
+`dist/_redirects` (hand-written rules live in `src/data/manual-redirects.txt`, not `netlify.toml`;
+the generator adds trailing-slash twins and writes Netlify's `!` force flag only when `NETLIFY` is
+set, because Cloudflare ignores lines with it). Don't add a manual redirect for a path that is a
+real page: Cloudflare redirects always win over assets.
+
+Production is still Netlify, building on push to `main` (`netlify.toml` — esbuild bundler only;
+redirects moved to `_redirects`). `netlify/functions/scheduled-deploy.js` is unrelated to normal deploys: a
 scheduled function (cron `0 0 * * 2,4,6`) that POSTs to the build hook URL in the `BUILD_HOOK_URL` env var, used to
 force periodic rebuilds independent of content pushes (e.g. so time-sensitive content like
 "current" client badges stay fresh).
@@ -663,7 +673,7 @@ rather than rewriting the HTML response, because wrapping `res.write`/`res.end` 
 server. It is a Vite `configureServer` post-hook that unshifts onto the stack, because Astro puts its
 own dev trailing-slash 404 at the very front in a post-hook (a plain `astro:server:setup`
 middleware never runs). Restart the dev server after editing it. Redirect targets end in `/`
-(`[redirectsFile].ts`, `netlify.toml`, `merge-qa`). `sitemap.ts` strips the slash before
+(`[redirectsFile].ts`, `src/data/manual-redirects.txt`, `merge-qa`). `sitemap.ts` strips the slash before
 matching paths. The content API `url` fields, `llms.txt` and `.md` paths stay slash-free. `/api/*`
 sends `X-Robots-Tag: noindex`. Details: `.claude/SEO-AEO-AUDIT.md`, "Fixed 2026-12-15".
 

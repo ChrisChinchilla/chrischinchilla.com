@@ -1,6 +1,6 @@
 // Transport-agnostic content tools, shared by:
 //   - WebMCP (in-browser, src/components/common/WebMCP.astro)
-//   - the remote MCP server (Netlify Function, netlify/functions/mcp.ts)
+//   - the remote MCP server (src/shared/mcp-handler.ts, run by netlify/functions/mcp.ts and worker/index.ts)
 // Keep this file free of Astro/Node/browser-only imports so both bundlers can use it.
 // Data comes from the static JSON API generated at build time (src/pages/api/content/**).
 
