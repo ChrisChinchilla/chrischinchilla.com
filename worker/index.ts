@@ -1,7 +1,6 @@
 // Cloudflare Worker entrypoint. The site is static (served from ./dist by Workers Static Assets);
 // this Worker runs for:
 //   - /mcp           the remote MCP server (src/shared/mcp-handler.ts, same code as the Netlify function)
-//   - cron triggers  scheduled rebuilds (replaces netlify/functions/scheduled-deploy.js)
 // wrangler.jsonc limits `assets.run_worker_first` to /mcp, so every other request is served by Static
 // Assets without invoking this code (and without counting against Worker request limits).
 // Markdown negotiation (Accept: text/markdown) is NOT done here: it is a Cloudflare Transform Rule,
@@ -11,8 +10,6 @@ import { createToolContext, handleMcpRequest, jsonRpcError } from '../src/shared
 // Minimal local types so the repo doesn't need @cloudflare/workers-types.
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
-  /** Workers Builds deploy hook URL. A secret: `npx wrangler secret put DEPLOY_HOOK_URL`. */
-  DEPLOY_HOOK_URL?: string;
   /** Optional rate limiting binding (wrangler.jsonc `ratelimits`). */
   MCP_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
 }
@@ -40,17 +37,5 @@ export default {
 
     // Not reached with the current `run_worker_first`; kept so a wider pattern still serves assets.
     return env.ASSETS.fetch(request);
-  },
-
-  // Forces a rebuild three times a week so time-sensitive content stays fresh ("current" client
-  // badges, live podcast and video feeds). The hook URL is a secret: anyone with it can start builds.
-  async scheduled(_event: unknown, env: Env): Promise<void> {
-    if (!env.DEPLOY_HOOK_URL) {
-      console.error('DEPLOY_HOOK_URL is not set; no build was triggered.');
-      return;
-    }
-    const response = await fetch(env.DEPLOY_HOOK_URL, { method: 'POST' });
-    console.log('Deploy hook response:', response.status);
-    if (!response.ok) throw new Error(`Deploy hook responded ${response.status}`);
   },
 };

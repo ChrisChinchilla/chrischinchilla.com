@@ -9,7 +9,7 @@ main as of 2026-12-19 (trailing slashes, Markdown negotiation, generated `_redir
 | `netlify/functions/mcp.ts` (`/mcp`) | `worker/index.ts` → shared `src/shared/mcp-handler.ts` (both hosts use it) |
 | function `rateLimit` (100/60 s/IP) | `ratelimits` binding `MCP_LIMITER` |
 | `netlify/edge-functions/markdown.ts` (`Accept: text/markdown`) | two Cloudflare **Transform Rules** on the zone (see below); no Worker code |
-| `scheduled-deploy.js` + `BUILD_HOOK_URL` | cron trigger → Workers Builds **Deploy Hook**, secret `DEPLOY_HOOK_URL` |
+| `scheduled-deploy.js` + `BUILD_HOOK_URL` | **deferred**, not in the prototype (see Future tasks) |
 | `netlify.toml` redirects | `src/data/manual-redirects.txt` → generated `dist/_redirects` (works on both hosts) |
 | `public/_headers` | same file, same syntax, unchanged |
 | Pretty URLs with trailing slash | `html_handling: "force-trailing-slash"` (matches `SITE.trailingSlash`) |
@@ -56,14 +56,24 @@ unknown path 404, `.md` and `llms.txt` headers (negotiation was verified with th
 version; the Transform Rules replacing it are untested), `Link` header on HTML, `/mcp` tool call works and `GET /mcp` is 405.
 
 ## Not verified / cutover checklist
-1. A real deploy, the rate-limit binding, the cron trigger and Deploy Hook.
+1. A real deploy, the rate-limit binding.
 2. Create the Worker and connect the repo in Workers Builds (`.nvmrc` pins Node). Set build env vars:
    `GOOGLE_API`, `PUBLIC_R2_URL`, `PUBLIC_R2_IMAGES_PREFIX`, and anything else Netlify holds. The
    build **fails** without feeds unless they're reachable (see `src/utils/feed-failure.ts`), so check
    Workers Builds can reach YouTube/Simplecast. Leave `NETLIFY` unset there (it makes the redirect generator write Netlify's `!` flag).
-3. Settings → Builds → Deploy Hooks, then `npx wrangler secret put DEPLOY_HOOK_URL`.
+3. (Scheduled rebuilds are deferred, see Future tasks.)
 4. Compare on the `*.workers.dev` URL, then add `routes` (custom domain) in `wrangler.jsonc` and move DNS
    (lower TTL first; keep Netlify live until verified).
 5. Afterwards remove `netlify.toml`, `netlify/`, `@netlify/functions`; update `.claude/skills/netlify-*`
    and the Netlify mentions in `CLAUDE.md`, `ai.md`/skills if they name the host.
 6. Compare HTML caching headers with Netlify, and `.github` workflows (`video-matches.yml` etc.) for host assumptions.
+
+## Future tasks
+- **Scheduled rebuilds (deferred 2026-12-27).** Netlify rebuilds Tue/Thu/Sat 00:00 UTC via
+  `netlify/functions/scheduled-deploy.js` so time-sensitive content stays fresh ("current" client
+  badges, live podcast/video feeds, the Highlights check). The Cloudflare test has no equivalent, so
+  the site only rebuilds on pushes. Plan: add `"triggers": {"crons": ["0 0 * * TUE,THU,SAT"]}` (day names,
+  because Cloudflare numbers weekdays differently) and a `scheduled()` handler in `worker/index.ts` that
+  POSTs to a Workers Builds **Deploy Hook** (Worker → Settings → Builds → Deploy Hooks), stored with
+  `npx wrangler secret put DEPLOY_HOOK_URL`. Needed before cutover.
+- Markdown negotiation Transform Rules are untested (see above).

@@ -214,7 +214,8 @@ its default Node, which is older than Astro requires (`>=22.23.4`, mirrored in `
 `engines`), and the build fails there while passing locally.
 
 **Cloudflare migration (prototype, branch only):** `wrangler.jsonc` + `worker/index.ts` run the
-same site as a Cloudflare Worker with Static Assets; Netlify files stay until cutover. Design,
+same site as a Cloudflare Worker with Static Assets; Netlify files stay until cutover. Scheduled
+rebuilds are not in the prototype yet (future task in the migration doc). Design,
 verification and the cutover checklist are in `.claude/CLOUDFLARE-MIGRATION.md`. Things that now
 span both hosts: the `/mcp` server is shared code (`src/shared/mcp-handler.ts`), the Markdown
 negotiation is done on Cloudflare by Transform Rules (untested, see the migration doc), and **redirects** come from one generated
