@@ -48,4 +48,3 @@ Uses the tools already signed in on Chris's Mac. No API keys needed.
 
 7. **Set `modifiedTime`** in `src/pages/support.astro` to today.
 8. **Check:** the go-link redirects to the affiliate URL, the logo URL loads, and `git diff` shows
-   only the new entry and date. Don't commit or push.
