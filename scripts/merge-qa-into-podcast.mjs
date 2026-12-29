@@ -14,7 +14,7 @@
 //      modifiedDate and updateNote from the post.
 //   2. Demotes headings by one level (## -> ###) and turns standalone **bold question** lines into
 //      #### headings, so they nest under the "Condensed Q&A" <h2> on the episode page.
-//   3. Appends a 301 redirect from the old /blog/... URL to /podcast/<slug> in netlify.toml.
+//   3. Appends a 301 redirect from the old /blog/... URL to /podcast/<slug> in src/data/manual-redirects.txt.
 //   4. Deletes the post file.
 //
 // Optional, for an episode that also has a video (can be used with or without a post; pass `-` as
@@ -103,7 +103,7 @@ if (!apply) {
 
 writeFileSync(stubPath, output);
 if (qaMode) {
-  appendFileSync(resolve(root, 'netlify.toml'), `\n\n[[redirects]]\n  from = "${oldUrl}"\n  to = "${newUrl}"\n  status = 301\n`);
+  appendFileSync(resolve(root, 'src/data/manual-redirects.txt'), `${oldUrl} ${newUrl} 301\n`);
   unlinkSync(postPath);
 }
 if (videoId) {

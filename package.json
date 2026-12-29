@@ -29,7 +29,10 @@
     "affiliate-link": "node scripts/affiliate-link.mjs",
     "match-videos": "node scripts/match-videos.mjs",
     "merge-qa": "node scripts/merge-qa-into-podcast.mjs",
-    "merge-qa:apply": "node scripts/merge-qa-into-podcast.mjs --apply"
+    "merge-qa:apply": "node scripts/merge-qa-into-podcast.mjs --apply",
+    "cf:dev": "wrangler dev",
+    "cf:dry-run": "wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "cf:deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
@@ -87,6 +90,7 @@
     "rehype-autolink-headings": "^7.1.0",
     "rehype-slug": "^6.0.0",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "wrangler": "^4.176.0"
   }
 }
