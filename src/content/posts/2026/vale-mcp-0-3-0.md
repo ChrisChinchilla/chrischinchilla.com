@@ -2,6 +2,7 @@
 title: 'Vale MCP 0.3.0: rule tools, a config resource and prompts'
 publishDate: 2026-11-25T00:00:00.000Z
 author: Chris Ward
+image: articles/vale-mcp-rules-chinchilla.jpg
 categories:
   - tech
 tags:

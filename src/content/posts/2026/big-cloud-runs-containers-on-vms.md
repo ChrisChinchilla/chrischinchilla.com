@@ -1,6 +1,7 @@
 ---
 title: Big Cloud Still Runs Most Containers on VMs; What Does that Mean for the Rest of Us?
 publishDate: '2026-02-27 18:13:30 +0100'
+image: articles/containers-on-vms-chinchilla.jpg
 categories:
   - tech
 tags:

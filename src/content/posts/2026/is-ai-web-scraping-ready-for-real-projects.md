@@ -2,6 +2,7 @@
 title: 'Is AI Web Scraping Actually Ready for Real Projects?'
 publishDate: 2026-11-04T00:00:00.000Z
 author: Chris Ward
+image: articles/ai-web-scraping-chinchilla.jpg
 categories:
   - tech
 tags:

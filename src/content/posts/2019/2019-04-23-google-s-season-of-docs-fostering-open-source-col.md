@@ -12,7 +12,7 @@ tags:
   - Hackathons
   - Community
 publication_url: 'https://kauri.io/article/b2c15b0fc0ef49dfa4f4656590398d55'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/season-of-docs-chinchilla.jpg
 summary: >-
   Kauri is passionate about improving developer documentation and experience. At
   the moment we are working to do this in the Ethereum and Web3 space, in the

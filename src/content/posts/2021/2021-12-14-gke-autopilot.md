@@ -11,7 +11,7 @@ tags:
   - Cloud Computing
 publication_url: >-
   https://chronosphere.io/learn/how-to-use-chronosphere-to-monitor-your-gke-autopilot-deployment/
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/gke-autopilot-monitoring-chinchilla.jpg
 summary: >-
   As big Kubernetes users ourselves, we know that one of the best ways to run
   Kubernetes is to use Google Kubernetes Engine (GKE). Earlier this year, Google

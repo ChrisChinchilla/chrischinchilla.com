@@ -10,7 +10,7 @@ tags:
   - Prometheus
   - PromQL
 publication_url: 'https://chronosphere.io/learn/an-eye-on-observability-for-august/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/observability-aug-2022-chinchilla.jpg
 summary: >-
   The silly season, or the quiet season for news depending on your perspective
   and country. Still, before we all prepare for packed announcement times in

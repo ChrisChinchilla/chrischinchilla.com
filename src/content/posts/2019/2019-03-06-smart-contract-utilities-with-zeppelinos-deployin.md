@@ -12,7 +12,7 @@ tags:
   - Mainnet
   - Deployment
 publication_url: 'https://dev2.kauri.io/article/c6aadc15a87b403ca428602f4d6ea30e'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/zeppelinos-mainnet-chinchilla.jpg
 summary: >-
   In previous tutorials, we used our local development environment for testing.
   This tutorial describes how to change your code so that you can deploy to the

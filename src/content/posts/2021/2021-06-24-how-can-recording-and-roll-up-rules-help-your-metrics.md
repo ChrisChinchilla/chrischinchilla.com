@@ -11,7 +11,7 @@ tags:
   - PromQL
 publication_url: >-
   https://chronosphere.io/learn/how-can-recording-and-roll-up-rules-help-your-metrics/
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/roll-up-rules-metrics-chinchilla.jpg
 summary: >-
   If you need to reduce the amount of metrics data stored in your time series
   database (TSDB) or improve query performance, there are generally two common

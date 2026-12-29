@@ -3,6 +3,7 @@ title: Testing DatoCMS, another headless CMS that promises an easier life
 categories:
   - tech
 publishDate: 2022-02-23
+image: articles/datocms-review-chinchilla.jpg
 summary: I put DatoCMS through its paces to see if it finally solves the gap between a great editing experience and simple content delivery that every other headless CMS has left me with.
 tags:
   - CMS

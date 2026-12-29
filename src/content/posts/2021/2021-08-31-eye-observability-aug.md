@@ -10,7 +10,7 @@ tags:
   - Prometheus
   - PromQL
 publication_url: 'https://chronosphere.io/learn/an-eye-on-observability-for-august-2021/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/observability-aug-2021-chinchilla.jpg
 summary: >-
   How did you enjoy the first installment of this regular look back at a month
   in observability? Well, it’s back again, and as August and vacations draw to a

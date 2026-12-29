@@ -1,7 +1,7 @@
 ---
 title: Heroku Logging and Coralogix
 publishDate: 2017-07-28T00:00:00.000Z
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/heroku-logging-coralogix-chinchilla.jpg
 categories:
   - tech
   - coralogix

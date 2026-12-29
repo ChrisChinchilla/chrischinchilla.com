@@ -10,7 +10,7 @@ tags:
   - Prometheus
   - PromQL
 publication_url: 'https://chronosphere.io/learn/an-eye-on-observability-for-april-2022/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/observability-apr-2022-chinchilla.jpg
 summary: >-
   Observability is fast changing from a practice that those close to engineering
   knew was useful, to a practice that everyone knows is useful for technical and

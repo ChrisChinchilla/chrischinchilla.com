@@ -8,7 +8,7 @@ tags:
   - Android
   - Pixel
   - Productivity
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/work-all-day-phone-chinchilla.jpg
 summary: >-
   Last week, I stupidly left the apartment to take a stroll with my office keys.
   As I shut the front door to double lock it and stared at the wrong set of keys

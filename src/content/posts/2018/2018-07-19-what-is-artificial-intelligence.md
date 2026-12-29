@@ -8,7 +8,7 @@ categories:
 tags:
   - Industry
 publication_url: 'https://blog.codeship.com/what-is-artificial-intelligence/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/what-is-ai-chinchilla.jpg
 summary: >-
   Before we begin, let’s get definitions straight — what is artificial
   intelligence (AI)? Or more specifically, what isn’t it? As you might expect,

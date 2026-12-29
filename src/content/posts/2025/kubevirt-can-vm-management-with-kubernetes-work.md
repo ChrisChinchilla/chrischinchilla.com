@@ -1,6 +1,7 @@
 ---
 title: KubeVirt - Can VM Management With Kubernetes Work?
 publishDate: '2025-06-12 18:13:30 +0100'
+image: articles/kubevirt-vm-chinchilla.jpg
 categories:
   - tech
 tags:

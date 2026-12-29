@@ -12,7 +12,7 @@ tags:
   - Bots
 publication_url: >-
   https://medium.com/@chrischinchilla/using-the-webview-to-create-richer-bot-to-user-interactions-ed8a789523c6
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/messenger-webview-bots-chinchilla.jpg
 summary: Developers are building many different types of experiences in
 ---
 Developers are building many different types of experiences in

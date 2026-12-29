@@ -10,7 +10,7 @@ tags:
   - Open Source
   - Containers
 publication_url: 'https://chronosphere.io/learn/reporting-back-from-container-days-hamburg/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/container-days-hamburg-chinchilla.jpg
 summary: >-
   Nestled amongst the port of Hamburg, the sound of cranes loading containers of
   a different kind onto vast cavernous ships, I’m at my first in-person

@@ -10,7 +10,7 @@ tags:
   - Prometheus
   - PromQL
 publication_url: 'https://chronosphere.io/learn/open-source-monitoring-landscape/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/open-source-monitoring-landscape-chinchilla.jpg
 summary: >-
   Metrics and managing and understanding them is an essential part of any modern
   complex application. As with any active and busy technical ecosystem, there is

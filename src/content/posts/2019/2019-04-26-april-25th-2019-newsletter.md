@@ -10,7 +10,7 @@ tags:
   - Kauri
   - Updates
 publication_url: 'https://kauri.io/article/81555225559743089665e46d2619037a'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/kauri-newsletter-april-2019-chinchilla.jpg
 summary: >-
   Kauri aims to make building with Ethereum as straightforward as existing web
   2.0 developer tools and frameworks. To help reach that goal, we are building a

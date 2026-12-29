@@ -9,7 +9,7 @@ categories:
 tags:
   - Google
   - Productivity
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/leaving-google-workspace-chinchilla.jpg
 summary: 'Many years ago, I took over a small publishing company, that''s an'
 ---
 
