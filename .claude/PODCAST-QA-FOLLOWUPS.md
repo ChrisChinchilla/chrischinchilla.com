@@ -66,6 +66,16 @@ Design and file map: see "Done: podcast Q&A merged into episode pages" in `.clau
 
 0ae. **Madhura Maskasky (Platform9) and John Amaral (Root) Q&A written straight into the stub** (2026-12-29), from a Descript transcript, and the stub renamed to match the feed slug. Public YouTube video `zWpJjieZOMg` added as in 0ab. Aikido bought Root in 2026. The VMware price figures are the guest's. Left out: the figure for vulnerabilities never fixed, and the description of Chainguard's Wolfi as a proprietary Alpine.
 
+0af. **Voices from FOSDEM 2025 Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Public YouTube video `WVNaerFFbfc` added as in 0ab. Guests: Rebecca Rumbul, Gerald Combs, Nigel Douglas, Frank Karlitschek, Andy Piper. The intro also names a Damon at Sysdig, who couldn't be matched to a voice, so isn't credited. Which answers are Nigel's is inferred from the transcript; check against the audio.
+
+0ag. **Don Weatherbee (Regenx) Q&A written straight into the stub** (2026-12-29), from a Descript transcript, and the stub renamed to match the feed slug. No YouTube video found. The market figures are the guest's own. The feed description says "Dom", but it's Don. Regenx reported in May 2026 that a cease trade order affects its shares while an audit is finished; not mentioned in the post.
+
+0ah. **Daniela Miao (Momento) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Public YouTube video `Kf_YCKPYG4M` added as in 0ab. Prices left out, as they date from 2024.
+
+0ai. **Jessica Baladad (Feel For Your Life) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Public YouTube video `wjst184pQ_w` added as in 0ab. Her claims about overdiagnosis and about AI reading her cat's scans are left out.
+
+0aj. **Corynne McSherry (EFF) and Nick Durkin (Harness) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Public YouTube video `mB6bd5RfVJg` added as in 0ab. The Citibank and OpenTofu figures are the guest's own. His Knight Capital numbers didn't match published reports, so they're replaced with a link.
+
 1. **Migrate the remaining Q&A posts by hand.** Per post: `npm run merge-qa -- <post-file> <podcast-slug>`
    (dry run), then `npm run merge-qa:apply -- ...`. If the episode has a YouTube video, add its ID to
    `src/data/video-matching-ignore.json`. The stub filename must equal the slugified feed title.
@@ -88,7 +98,6 @@ Design and file map: see "Done: podcast Q&A merged into episode pages" in `.clau
   never reaches an episode page, and `llms.txt` used to link them as dead `/podcast/<slug>` URLs
   (it now lists episodes from the feed instead). Rename each stub to its episode's slug:
   `WWW1.md`, `nikola-pavesic.md` (→ `infobips-global-startup-program-with-nikola-pavesic`),
-  `precious-metal-recovery-regenx.md` (→ `precious-metal-recovery-with-regenx`),
   `functional-licenses-and-the-open-source-pledge-with-chad-whiteacre-of-sentry.md` (→
   `...-chad-whitacre-of-sentry`). The build's "Entry podcasts → … was not found" warnings list the episode
   side; `WWW1.md` (id `www1`) needs checking by hand.
