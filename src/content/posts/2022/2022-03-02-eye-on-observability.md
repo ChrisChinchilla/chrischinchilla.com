@@ -10,7 +10,7 @@ tags:
   - Prometheus
   - PromQL
 publication_url: 'https://chronosphere.io/learn/an-eye-on-observability-for-february-2022/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/observability-feb-2022-chinchilla.jpg
 summary: >-
   As big fans of bestowing the positives of distributed tracing, we’re excited
   to see so many others in the observability space discussing the subject.

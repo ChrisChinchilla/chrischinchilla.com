@@ -10,7 +10,7 @@ tags:
   - Prometheus
   - PromQL
 publication_url: 'https://chronosphere.io/learn/an-eye-on-observability-for-june-2022/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/observability-jun-2022-chinchilla.jpg
 summary: >-
   Phew! A group of Chronospherians attended Monitorama back in person in
   Portland and we had a whistlestop (partial) week meeting customers and

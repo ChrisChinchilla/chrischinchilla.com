@@ -8,7 +8,7 @@ categories:
 tags:
   - DevOps
 publication_url: 'https://blog.codeship.com/the-promises-payoff-and-products-of-hybrid-clouds/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/hybrid-clouds-chinchilla.jpg
 summary: >-
   The cloud promised to provide us all flexibility. The opportunity to access
   infinite resources as and when we need them and pay accordingly. We would no

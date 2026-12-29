@@ -10,7 +10,7 @@ tags:
   - Writing
   - Community
 publication_url: 'https://kauri.io/article/de927174d7b54ac2a33d8a37c43f9797'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/kauri-500th-post-chinchilla.jpg
 summary: >-
   Ten days ago Kevin Small posted Visualizing Bitcoin Transactions in 3D and
   Virtual Reality, making it the 500th post submitted to Kauri. We thought this

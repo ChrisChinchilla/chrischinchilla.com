@@ -2,6 +2,7 @@
 title: How agent-ready is your documentation? Testing Documentation.AI's Agent Readiness Score
 publishDate: 2026-12-17T14:00:00.000Z
 author: Chris Ward
+image: articles/docs-agent-readiness-chinchilla.jpg
 categories:
   - tech
 tags:

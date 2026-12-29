@@ -2,6 +2,7 @@
 title: 'Vale MCP 0.4.1: deprecated in favour of the built-in vale mcp'
 publishDate: 2026-12-16T09:00:00.000Z
 author: Chris Ward
+image: articles/vale-mcp-farewell-chinchilla.jpg
 categories:
   - tech
 tags:

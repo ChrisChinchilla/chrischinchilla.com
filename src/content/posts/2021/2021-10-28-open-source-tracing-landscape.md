@@ -9,7 +9,7 @@ tags:
   - Observability
   - Open Source
 publication_url: 'https://chronosphere.io/learn/the-open-source-tracing-landscape/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/open-source-tracing-landscape-chinchilla.jpg
 summary: >-
   Distributed tracing tools help you track a request through an application or
   system that consists of multiple applications, services, and infrastructure.

@@ -10,7 +10,7 @@ tags:
   - Homebrew
 publication_url: >-
   https://medium.com/@chrischinchilla/migrating-applications-and-data-to-a-new-mac-without-using-time-machine-240e1de77892
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/migrating-mac-time-machine-chinchilla.jpg
 summary: I have been trialing a handful of tools and processes recently building
 ---
 I have been trialing a handful of tools and processes recently building

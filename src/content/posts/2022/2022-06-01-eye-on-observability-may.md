@@ -10,7 +10,7 @@ tags:
   - Prometheus
   - PromQL
 publication_url: 'https://chronosphere.io/learn/an-eye-on-observability-for-may/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/observability-may-2022-chinchilla.jpg
 summary: >-
   Yes, KubeCon returned with vengeance to Europe, and over 7000 cloud native
   hungry folks made their way to Valencia to see what was new in the world of

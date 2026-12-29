@@ -2,6 +2,7 @@
 title: Handling Environment Variables with Kubernetes
 publishDate: 2020-06-05T00:00:00.000Z
 author: Chris Ward
+image: articles/kubernetes-environment-variables-chinchilla.jpg
 categories:
   - tech
   - writing humanitec

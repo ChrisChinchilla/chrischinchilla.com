@@ -8,7 +8,7 @@ categories:
 tags:
   - Development
 publication_url: 'https://blog.codeship.com/what-is-blockchain/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/what-is-blockchain-chinchilla.jpg
 summary: >-
   The world and its dog has gone crazy for blockchain (and related technologies,
   which is a whole other post). The past two years have been a hype roller

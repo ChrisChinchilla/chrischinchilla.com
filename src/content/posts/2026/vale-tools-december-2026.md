@@ -2,6 +2,7 @@
 title: 'Vale tool updates: Vale MCP 0.3.1, Vale VSCode 1.6.0 and Obsidian Vale 2.3.0'
 publishDate: 2026-12-02T00:00:00.000Z
 author: Chris Ward
+image: articles/vale-tools-workshop-chinchilla.jpg
 categories:
   - tech
 tags:

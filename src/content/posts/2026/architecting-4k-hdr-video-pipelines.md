@@ -2,6 +2,7 @@
 title: 'Architecting 4K 10-Bit HDR Video Pipelines with Reference-Guided and Keyframe-Guided Async APIs'
 publishDate: 2026-12-18T00:00:00.000Z
 author: Chris Ward
+image: articles/hdr-video-pipeline-chinchilla.jpg
 categories:
   - tech
 tags:

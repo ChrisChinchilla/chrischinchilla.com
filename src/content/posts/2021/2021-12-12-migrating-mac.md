@@ -9,7 +9,7 @@ tags:
   - macOS
   - M1
   - Migration
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/migrating-mac-chinchilla.jpg
 orig_url: >-
   https://chrischinchilla.medium.com/migrating-applications-and-data-to-a-new-mac-without-using-time-machine-240e1de77892
 summary: >-

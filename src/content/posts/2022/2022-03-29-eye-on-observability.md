@@ -10,7 +10,7 @@ tags:
   - Prometheus
   - PromQL
 publication_url: 'https://chronosphere.io/learn/an-eye-on-observability-for-march-2022/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/observability-mar-2022-chinchilla.jpg
 summary: >-
   The sun is rearing its sleepy head across much of the northern hemisphere,
   making news a little quiet this month. But we have a few choice items for you,

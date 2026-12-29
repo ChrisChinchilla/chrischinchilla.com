@@ -1,6 +1,7 @@
 ---
 title: Virtualized Containers vs. Bare Metal - The Winner Is…
 publishDate: '2025-08-15 18:13:30 +0100'
+image: articles/bare-metal-vs-vms-chinchilla.jpg
 categories:
   - tech
 tags:

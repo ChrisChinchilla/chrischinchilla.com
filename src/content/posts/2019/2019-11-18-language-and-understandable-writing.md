@@ -11,7 +11,7 @@ tags:
   - Documentation
   - Writing
 publication_url: 'https://kauri.io/article/01db62a1bdf54c4b99a852fe9700e930'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/understandable-writing-chinchilla.jpg
 summary: >-
   I appreciate that not everyone who writes documentation is a native English
   speaker, or even if they are, may not understand the best way to write clearly

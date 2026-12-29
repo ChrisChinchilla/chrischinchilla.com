@@ -10,7 +10,7 @@ tags:
   - Prometheus
   - PromQL
 publication_url: 'https://chronosphere.io/learn/an-introduction-to-promql/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/introduction-to-promql-chinchilla.jpg
 summary: >-
   For metrics stored within Prometheus, the Prometheus Querying Language
   (PromQL) is the main way to query and retrieve the results you are looking

@@ -10,7 +10,7 @@ tags:
   - Triage
 publication_url: >-
   https://chronosphere.io/learn/how-pagerduty-and-chronosphere-work-together-to-help-you-get-alerted-faster/
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/pagerduty-chronosphere-alerts-chinchilla.jpg
 summary: >-
   One of the most important capabilities of an observability platform is
   alerting. How quickly can you know when something is wrong, so you can rapidly

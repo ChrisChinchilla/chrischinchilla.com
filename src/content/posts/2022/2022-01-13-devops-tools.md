@@ -9,7 +9,7 @@ tags:
   - DevOps
   - Tools
 publication_url: 'https://konghq.com/blog/devops-tools/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/devops-tools-2022-chinchilla.jpg
 summary: >-
   “DevOps” merges Development and Operations team functions through practices
   and tooling, all the while making continuous improvements to applications.

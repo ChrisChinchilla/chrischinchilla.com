@@ -2,6 +2,7 @@
 title: 'Blueprint: Transferring Customer Support Requests Between Facebook Pages '
 publishDate: '2018-05-09 17:01:11 UTC'
 author: Chris Ward
+image: articles/facebook-pages-support-transfer-chinchilla.jpg
 categories:
   - tech
 tags:

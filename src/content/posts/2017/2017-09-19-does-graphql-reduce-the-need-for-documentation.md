@@ -8,7 +8,7 @@ categories:
 tags:
   - Development
 publication_url: 'https://blog.codeship.com/documenting-graphql/'
-image: /src/assets/images/defaults/blog-chinchilla.jpg
+image: articles/graphql-documentation-chinchilla.jpg
 summary: >-
   Before we begin, note that this post isn’t intended as an introduction to
   GraphQL. For a beginner’s guide, I suggest Derek Haynes’ Codeship post or

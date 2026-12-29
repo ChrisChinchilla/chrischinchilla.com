@@ -2,6 +2,7 @@
 title: 'Bacalhau v1.7.0 - Day 5: Distributed Data Warehouse with Bacalhau and DuckDB'
 publishDate: 2025-03-28T00:00:00.000Z
 author: Chris Ward
+image: articles/bacalhau-duckdb-chinchilla.jpg
 publication_url: 'https://blog.bacalhau.org/p/cloud-orchestration-cost-optimization'
 categories:
   - tech
