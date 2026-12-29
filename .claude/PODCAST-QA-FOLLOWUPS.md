@@ -26,6 +26,46 @@ Design and file map: see "Done: podcast Q&A merged into episode pages" in `.clau
 
 0k. **Thede Loder (Rewarded Interest) Q&A written straight into the stub** (2026-12-23), from an attached transcript with ASR errors (guest's name, Boxbe, CMAID and Consent-O-Matic checked online). The Simplecast episode description spells the guest "Thede Loader"; it should be "Loder". No YouTube video found; if one exists add its ID to `src/data/video-matching-ignore.json`.
 
+0l. **Mark Collier (PyTorch Foundation) Q&A written straight into the stub** (2026-12-29), from a Descript transcript of the episode audio. No YouTube video found.
+
+0m. **Ewelina Kurtys (FinalSpark) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. No YouTube video found. "One million times more energy efficient" is the guest's own claim.
+
+0n. **Simon Ritter (Azul, JDK 26) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. No YouTube video found. The Kafka "up to 53%" figure is the guest's; an Azul blog post from 2023 says 45%. Left out: his dating of JDK 9 to 2018 (it was 2017) and his link between these JEPs and Project Valhalla.
+
+0o. **Victor Varnado (Supreme Robot) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. The recorded intro calls him "Vincent". A YouTube upload exists but is private (`ZJQ_ScQkq2o`): once public, add `youtubeId`, `oldVideoPath` and its ID to `src/data/video-matching-ignore.json`. Check the spelling of "Bright Write".
+
+0p. **Fabian Q Veit (Make) Q&A written straight into the stub** (2026-12-29), from a Descript transcript; stub renamed to `...-of-makecom.md` to match the feed slug. The feed title misspells him "Fabia"; correcting it in Simplecast changes the slug, so rename the stub and add a redirect at the same time. A YouTube upload exists but is private (`BPF_XubGt_U`): once public, add it as in 0o. Left out: his dating of ChatGPT to 2020.
+
+0q. **Avery Pennarun (Tailscale) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Public YouTube video `XRn2ALp3e3A` added, with its ID in `src/data/video-matching-ignore.json`; no `oldVideoPath`, as it never had a `/videos/` page.
+
+0r. **Dana Lawson (Netlify) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Public YouTube video `Awq7sjco1vk` added as in 0q. The 50% developers / 50% other survey split is the guest's figure.
+
+0s. **Nancy Wang (1Password) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. She was SVP of engineering when recorded and became CTO in January 2026. A colleague's answers are folded into hers. A YouTube upload exists but is private (`GmszASF2iqs`): once public, add `youtubeId` and its ID to the ignore file. Left out: credential and customer counts, which were quoted from memory.
+
+0t. **Ellen Boehm (Keyfactor) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. A YouTube upload exists but is private (`O-CjF2BG2U0`): once public, add it as in 0s.
+
+0u. **John Buck (Inventing the Future) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. A YouTube upload exists but is private (`aiBu5DYT_AI`): once public, add it as in 0s. The stories are the guest's own retelling. Left out: "Harpo" as the codename of the Macintosh Portable, and names of two engineers the transcript garbled.
+
+0v. **Jonas van den Bogaard (Alliander) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. A YouTube upload exists but is private (`Iea9WmHK6Bk`): once public, add `youtubeId` and its ID to the ignore file. The story about a charging company getting into trouble is the guest's and wasn't verified.
+
+0w. **Lydia Pintscher and Daniel Stenberg (European Open Source Academy) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Recorded in autumn 2025, before the 2026 awards. A YouTube upload exists but is private (`sy76rcxgEvg`): once public, add it as in 0v.
+
+0x. **Selvaraaju Murugesan Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Recorded in March 2025, so some of the AI tooling has moved on. A YouTube upload exists but is private (`QLRvMKzJRWg`): once public, add it as in 0v.
+
+0y. **Daniel Temkin (Forty-four Esolangs) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. The feed title misspells "Fourty", so the slug keeps it, but the front-matter `title` is corrected. A YouTube upload exists but is private (`d6NFxtTCrV4`): once public, add it as in 0v. Left out: the guest's date for Flow-Matic, which looked wrong.
+
+0z. **Sagar Batchu (Speakeasy) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Recorded in 2025; the company has since moved its focus towards MCP, which the intro says. A YouTube upload exists but is private (`nJFcAXLfJnA`): once public, add it as in 0v.
+
+0aa. **Romain Bouqueau (Motion Spell, GPAC) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. A YouTube upload exists but is private (`f7qSRZF06CA`): once public, add it as in 0v. The spoken sponsor link `go.chrischinchilla.com/simplescreenshot` is a 404, so this and 0ab use `/simple-screenshot`. Left out: the guest's comment that curl accepts contributions from only three people.
+
+0ab. **Ed Bailey (Cribl) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Public YouTube video `VqR7USpbsTY` added, with its ID in `src/data/video-matching-ignore.json`. The data growth, volume and onboarding figures are the guest's. Left out: the AppScope section, as Cribl has since deprecated it.
+
+0ac. **Peter Zaitsev (Percona) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Public YouTube video `3oYQP8_weRE` added as in 0ab. The stub's `player_embed` was missing its first character, so it was corrected to `730b3cc4-be94-421e-80d4-322a8e0cf161`. The intro covers what changed since: OpenEverest, and Oracle moving enterprise features into the community edition.
+
+0ad. **Vadym Grin (Emotional UX) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. No YouTube video found. The book was renamed from Emotional Digital Design; check whether it is out of early access. The transcript garbled the guest's employer, so it isn't named.
+
+0ae. **Madhura Maskasky (Platform9) and John Amaral (Root) Q&A written straight into the stub** (2026-12-29), from a Descript transcript, and the stub renamed to match the feed slug. Public YouTube video `zWpJjieZOMg` added as in 0ab. Aikido bought Root in 2026. The VMware price figures are the guest's. Left out: the figure for vulnerabilities never fixed, and the description of Chainguard's Wolfi as a proprietary Alpine.
+
 1. **Migrate the remaining Q&A posts by hand.** Per post: `npm run merge-qa -- <post-file> <podcast-slug>`
    (dry run), then `npm run merge-qa:apply -- ...`. If the episode has a YouTube video, add its ID to
    `src/data/video-matching-ignore.json`. The stub filename must equal the slugified feed title.
@@ -49,9 +89,6 @@ Design and file map: see "Done: podcast Q&A merged into episode pages" in `.clau
   (it now lists episodes from the feed instead). Rename each stub to its episode's slug:
   `WWW1.md`, `nikola-pavesic.md` (→ `infobips-global-startup-program-with-nikola-pavesic`),
   `precious-metal-recovery-regenx.md` (→ `precious-metal-recovery-with-regenx`),
-  `containers-with-platform9-and-root.md` (→
-  `container-management-and-security-with-platform9-and-root`),
   `functional-licenses-and-the-open-source-pledge-with-chad-whiteacre-of-sentry.md` (→
-  `...-chad-whitacre-of-sentry`), `automating-complexity-for-all-with-fabia-q-veit-of-make-com.md`
-  (→ `...-of-makecom`). The build's "Entry podcasts → … was not found" warnings list the episode
+  `...-chad-whitacre-of-sentry`). The build's "Entry podcasts → … was not found" warnings list the episode
   side; `WWW1.md` (id `www1`) needs checking by hand.
