@@ -76,6 +76,16 @@ Design and file map: see "Done: podcast Q&A merged into episode pages" in `.clau
 
 0aj. **Corynne McSherry (EFF) and Nick Durkin (Harness) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Public YouTube video `mB6bd5RfVJg` added as in 0ab. The Citibank and OpenTofu figures are the guest's own. His Knight Capital numbers didn't match published reports, so they're replaced with a link.
 
+0ak. **Kyle Galbraith (Depot) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Public YouTube video `tEsDEoOxagY` added as in 0ab. The speed figures and the comparison with Docker Build Cloud are the guest's own. Left out: a line transcribed as "the core offering of Depot is open source", which contradicts the sentence before it and is probably "closed source". Check the audio if you want it in.
+
+0al. **Will Stewart (Northflank) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. The YouTube video `bEMFfrPL1l8` is private, so not added. The market-share, cost, and pricing figures are the guest's own from 2024. The guest's surname isn't said in the episode and comes from Northflank's site. Left out: a promo code from the event flyer.
+
+0am. **Chad Whitacre (Sentry) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Public YouTube video `r5vzA77h4bw` added as in 0ab. Stub renamed from `...-chad-whiteacre-of-sentry.md` to match the feed. The intro mentions Chad's May 2026 announcement about retiring from tech, from their own post. The account of GitLab prompting the 2019 licence change is the guest's own. The feed intro says the interview was in late summer, but Chad says the pledge (8 October 2024) launched about a month earlier, so the text says autumn.
+
+0an. **Vinoth Chandar (Onehouse) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. Public YouTube video `tcfXZqcdsUE` added as in 0ab. Product details are from summer 2024.
+
+0ao. **Dave Thomas (The Pragmatic Bookshelf) Q&A written straight into the stub** (2026-12-29), from a Descript transcript. The YouTube video `O_AVlJRWxqQ` is private, so not added. EuRuKo 2024 isn't named in the episode. It's inferred from the Ruby conference, the talk topic, and the site's own event entry. Left out: a remark linking backslash maths notation to eqn (that's TeX), and a claim about COBOL usage.
+
 1. **Migrate the remaining Q&A posts by hand.** Per post: `npm run merge-qa -- <post-file> <podcast-slug>`
    (dry run), then `npm run merge-qa:apply -- ...`. If the episode has a YouTube video, add its ID to
    `src/data/video-matching-ignore.json`. The stub filename must equal the slugified feed title.
@@ -97,7 +107,6 @@ Design and file map: see "Done: podcast Q&A merged into episode pages" in `.clau
 - **Stubs whose slug matches no feed episode (found 2026-12-13).** Their tags/transcript overlay
   never reaches an episode page, and `llms.txt` used to link them as dead `/podcast/<slug>` URLs
   (it now lists episodes from the feed instead). Rename each stub to its episode's slug:
-  `WWW1.md`, `nikola-pavesic.md` (→ `infobips-global-startup-program-with-nikola-pavesic`),
-  `functional-licenses-and-the-open-source-pledge-with-chad-whiteacre-of-sentry.md` (→
-  `...-chad-whitacre-of-sentry`). The build's "Entry podcasts → … was not found" warnings list the episode
+  `WWW1.md`, `nikola-pavesic.md` (→ `infobips-global-startup-program-with-nikola-pavesic`). (The Chad
+  Whitacre stub was renamed on 2026-12-29.) The build's "Entry podcasts → … was not found" warnings list the episode
   side; `WWW1.md` (id `www1`) needs checking by hand.
