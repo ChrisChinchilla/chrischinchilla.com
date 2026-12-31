@@ -1,0 +1,27 @@
+---
+import { getServices } from '~/utils/services';
+
+export interface Props {
+  // Service ids from src/data/services.json; omit for all of them.
+  ids?: string[];
+  // Heading level for each service title, so it fits the outline of the page it's placed on.
+  level?: 2 | 3 | 4 | 5 | 6;
+}
+
+const { ids, level = 3 } = Astro.props;
+const Heading = `h${level}` as const;
+---
+
+{
+  getServices(ids).map((service) => (
+    <>
+      <Heading id={service.id}>{service.title}</Heading>
+      <p>{service.intro}</p>
+      <ul>
+        {service.items.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+    </>
+  ))
+}

@@ -678,6 +678,16 @@ type, now removed, never added it). `search.json` builds URLs with `getPermalink
 podcasts from the live feed instead of the stubs, most of which are empty files. Before, 350 of the
 363 podcast results had no title and six pointed at episodes that don't exist.
 
+### Done: reusable services (2026-12-31)
+
+The `/contact` services live in `src/data/services.json` (`id`, `title`, `intro`, `items`), rendered
+by `src/components/widgets/Services.astro` (`ids` to pick and order services, `level` for the
+heading level, default 3; each heading gets the service `id` as its anchor). Unknown ids fail the
+build. `readStaticPage` in `markdown-pages.ts` expands a bare `<Services />` line to Markdown (via
+`servicesMarkdown()` in `src/utils/services.ts`) so `/contact.md` and `llms-full.txt` keep the
+services; with props it would be stripped like other components, so extend it if a static page
+needs `<Services ids=... />`.
+
 ### Not done yet
 
 1. **Old standalone listing pages still exist in parallel** with the new dynamic route for
@@ -690,6 +700,13 @@ podcasts from the live feed instead of the stubs, most of which are empty files.
 3. **Newsletter issues with no links (parked 2026-12-11).** `130325`, `190225` and `310726` returned
    no bookmarks from Raindrop during the backfill, so their pages have no link list. Not checked
    whether they ever had one. No solution yet.
+
+4. **Reuse services across the site (future feature, noted 2026-12-31).** Show relevant services
+   from `src/data/services.json` in other sections, e.g. `<Services ids={['technical-writing']}
+   level={2} />` on Tech pages or `game-writing` on Games pages. Not decided yet: which services go
+   where, and whether placement is per page, per category landing or per content type. If one goes
+   on a static page in `STATIC_PAGES`, extend `readStaticPage` to expand `<Services>` with props
+   (it only handles the bare `<Services />` now), or the `.md` version drops it.
 
 ### Next priorities
 

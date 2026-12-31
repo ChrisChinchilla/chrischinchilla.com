@@ -1,0 +1,50 @@
+[
+  {
+    "id": "video-production",
+    "title": "Video production and editing",
+    "intro": "Need someone to create or edit 5-30 minute video explaining a technical concept? I can help with the following:",
+    "items": [
+      "Planning",
+      "Scripting",
+      "Face to camera content",
+      "Screenshare content",
+      "Illustrations and animations",
+      "Music and sound creation",
+      "Editing",
+      "Distribution"
+    ]
+  },
+  {
+    "id": "audio-production",
+    "title": "Audio production and editing",
+    "intro": "Need someone to produce, create, or edit a voiceover or podcast? I can help with the following:",
+    "items": ["Planning", "Scripting", "Guest coordination", "Recording", "Music and sound creation", "Editing", "Distribution"]
+  },
+  {
+    "id": "technical-writing",
+    "title": "Technical Writing, audits, and editing",
+    "intro": "I have many years of writing technical documentation and marketing content. I can help with the following:",
+    "items": [
+      "Documentation audits and improvement suggestions",
+      "Proofreading and editing for style, consistency, and technical accuracy",
+      "Toolchain advice, updates, maintenance, and feature implementation",
+      "Content writing, editing, and maintenance",
+      "Automation advice and setup for testing, style guidelines, image generation, and more",
+      "Technical blog writing, editing, and reviewing",
+      "Technical whitepaper writing, editing, and reviewing",
+      "Technical book writing, editing, and reviewing"
+    ]
+  },
+  {
+    "id": "game-writing",
+    "title": "Game text writing and editing",
+    "intro": "Need help making that awesome board or roleplaying game manual more readable and understandable? I can help with the following:",
+    "items": ["Rules writing", "Development editing", "Rules proofreading", "Rules editing"]
+  },
+  {
+    "id": "devrel-workshops",
+    "title": "Developer relations, workshops, and presentations",
+    "intro": "Need someone to deliver a technical workshop or presentation in-person or online? I can help with the following:",
+    "items": ["Research and preparation", "Materials creation", "Delivery", "Follow up"]
+  }
+]

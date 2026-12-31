@@ -14,6 +14,7 @@ import { byDate, getContentApiData } from '~/utils/content-api';
 import { SITE_CATEGORIES, getCategoryContentTypes, getCategoryTypePermalink } from '~/utils/content-categories';
 import { bodyToMarkdown, resolveMarkdownLinks } from '~/utils/html-to-markdown';
 import { getRandomSponsorMarkdown } from '~/utils/sponsor';
+import { servicesMarkdown } from '~/utils/services';
 import { formatClock } from '~/utils/video-data';
 
 const origin = SITE.origin;
@@ -42,6 +43,8 @@ export function readStaticPage({ file: filename, path: pagePath }: { file: strin
   const raw = fs.readFileSync(path.resolve(process.cwd(), 'src/pages', filename), 'utf-8');
   const { data, content } = matter(raw);
   const body = content
+    // shortcut: only the bare <Services /> is expanded (no ids/level props); parse props if a static page needs them.
+    .replace(/^<Services \/>$/m, () => servicesMarkdown())
     .split('\n')
     .filter((line) => !/^import .+ from ['"].+['"];?$/.test(line.trim()) && !/^<[A-Za-z][^>]*\/>$/.test(line.trim()))
     .join('\n')
