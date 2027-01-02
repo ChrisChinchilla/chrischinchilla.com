@@ -1,3 +1,4 @@
+import { pickSoftware } from './software-highlight';
 import type { ImageMetadata } from 'astro';
 import { getCollection } from 'astro:content';
 
@@ -47,10 +48,9 @@ const mapToHighlightedItem = (
   };
 };
 
-/** All content (posts, books, events, podcasts, newsletters, stories, music, games, gear) flagged
- * for highlighting via `herotext` + `heroimage` frontmatter, newest first. */
+/** Manual highlights and one automatically selected software project, newest first. */
 export const findHighlightedItems = async (): Promise<Array<HighlightedItem>> => {
-  const [posts, books, events, podcasts, newsletters, stories, music, games, gear] = await Promise.all([
+  const [posts, books, events, podcasts, newsletters, stories, music, games, gear, software] = await Promise.all([
     getCollection('posts'),
     getCollection('books'),
     getCollection('events'),
@@ -60,6 +60,7 @@ export const findHighlightedItems = async (): Promise<Array<HighlightedItem>> =>
     getCollection('music'),
     getCollection('games'),
     getCollection('gear'),
+    getCollection('software'),
   ]);
 
   const items = [
@@ -74,6 +75,20 @@ export const findHighlightedItems = async (): Promise<Array<HighlightedItem>> =>
     // Gear has no publish date; its last substantive edit is the closest equivalent.
     ...gear.map((item) => mapToHighlightedItem(item, 'gear', 'modifiedDate')),
   ].filter((item): item is HighlightedItem => item !== null);
+
+  // The static homepage makes this choice once per build. Keep dev previews stable.
+  const selected = pickSoftware(software, import.meta.env.PROD ? Math.random : () => 0);
+  if (selected) {
+    const { project, date } = selected;
+    items.push({
+      id: project.id,
+      slug: `/software/${project.id}/`,
+      title: project.data.title,
+      image: project.data.image,
+      summary: project.data.summary ?? project.data.availability,
+      date,
+    });
+  }
 
   return items.sort((a, b) => {
     if (!a.date && !b.date) return 0;

@@ -33,12 +33,11 @@ const cardSummary = plain.length > 220 ? plain.slice(0, 220).trimEnd() + '…' :
 ---
 
 <article class={`mb-6 transition px-4 ${client.data.current === true ? 'opacity-100' : 'opacity-55'}`}>
-  <div class="relative md:h-72 max-w-6xl mx-auto rounded drop-shadow-lg mb-6">
+  <div class="image-slot mb-6">
     <ContentImage
       src={client.data.image}
       alt={client.data.title}
       type="client"
-      class="object-contain md:h-full mb-6 rounded drop-shadow-lg"
     />
   </div>
 

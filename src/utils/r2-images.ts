@@ -86,8 +86,8 @@ export function shouldUseR2(imagePath: string | undefined): boolean {
     return isR2ImageUrl(imagePath);
   }
 
-  // If it starts with /src/assets, it's a local asset
-  if (imagePath.startsWith('/src/assets')) {
+  // Bundled assets and public software screenshots are served locally.
+  if (imagePath.startsWith('/src/assets') || imagePath.startsWith('/images/software/')) {
     return false;
   }
 

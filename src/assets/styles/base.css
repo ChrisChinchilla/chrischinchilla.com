@@ -38,7 +38,37 @@
   --color-secondary-900: oklch(0.408 0.153 2.432);
   --color-secondary-950: oklch(0.284 0.109 3.907);
 
-  --drop-shadow-lg: 0 10px 8px #9db0c2;
+  --drop-shadow-lg: 0 3px 4px rgb(75 85 92 / 25%);
+}
+
+.dark {
+  --image-frame-color: var(--color-slate-800);
+  --drop-shadow-lg: 0 3px 4px rgb(0 0 0 / 45%);
+}
+
+/* Reserve a square for alignment. Only the image inside it casts a shadow. */
+.image-slot {
+  position: relative;
+  width: min(100%, 22rem);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.image-slot > img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+:is(.image-slot > img, .image-frame, .prose img:where(:not(.not-prose *))) {
+  padding: 4px;
+  border-radius: 0.5rem;
+  background-color: var(--image-frame-color, white);
+  box-shadow: var(--drop-shadow-lg);
 }
 
 @layer utilities {

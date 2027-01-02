@@ -27,13 +27,17 @@ for (const type of ['posts', 'books', 'events', 'podcasts', 'newsletters', 'stor
 }
 
 const problems = [];
+// The static homepage adds one automatic software slot, independent of manual throwbacks.
+const hasSoftware = walk('src/content/software').some((file) => !file.split('/').pop().startsWith('_'));
+if (!hasSoftware) problems.push('No software project available to feature.');
+const count = items.length + Number(hasSoftware);
 const latest = newsletters.sort((a, b) => b.date - a.date)[0];
 if (!latest?.flagged) problems.push(`Latest newsletter (${latest?.file}) is not featured.`);
 for (const n of items.filter((i) => i.type === 'newsletters' && i.file !== latest?.file)) problems.push(`Older newsletter still featured: ${n.file}`);
 for (const e of items.filter((i) => i.type === 'events' && i.date && i.date < now - DAY)) problems.push(`Past event still featured: ${e.file}`);
 for (const f of unfeaturedUpcoming) problems.push(`Event in next 6 weeks not featured: ${f}`);
 if (!items.some((i) => i.date && i.date < now - 365 * DAY)) problems.push('No throwback (featured item older than 12 months).');
-if (items.length < 6) problems.push(`Only ${items.length} featured items; fill to at least 6 with the latest content.`);
+if (count < 6) problems.push(`Only ${count} featured items; fill to at least 6 with the latest content.`);
 
 if (problems.length) {
   console.warn(`\nHome highlights check:\n${problems.map((p) => `  - ${p}`).join('\n')}\n`);

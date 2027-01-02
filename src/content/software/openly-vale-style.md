@@ -1,5 +1,7 @@
 ---
 title: Openly
+image: https://pub-64929e18c23f44348607366a98f796bc.r2.dev/software/openly-vale-style.webp
+image_alt: Openly flags four issues in sample text, including a suggestion to replace “click” with “select”.
 github_repo: ChrisChinchilla/Openly
 platform: 'Vale on macOS, Windows, and Linux'
 requirements: 'Vale installed and configured'

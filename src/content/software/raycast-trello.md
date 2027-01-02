@@ -1,5 +1,7 @@
 ---
 title: Raycast Trello
+image: https://pub-64929e18c23f44348607366a98f796bc.r2.dev/software/raycast-trello.webp
+image_alt: Raycast Store listing for Trello showing the extension overview and Install Extension button.
 raycast_url: https://www.raycast.com/ChrisChinchilla/trello
 raycast_installs: 7013
 platform: 'Raycast on macOS and Windows'

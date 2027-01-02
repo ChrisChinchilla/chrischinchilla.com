@@ -5,7 +5,7 @@ description: Refresh the home page "Highlights" (featured content) on chrischinc
 
 # Update home page highlights
 
-Highlights are any entry in `posts`, `books`, `events`, `podcasts`, `newsletters`, `stories`,
+Manual highlights are any entry in `posts`, `books`, `events`, `podcasts`, `newsletters`, `stories`,
 `music`, `games` or `gear` whose frontmatter has **both** `herotext` and `heroimage`.
 `src/utils/highlighted.ts` collects them and sorts them newest first. There is no manual order and
 no cap, so every flagged item shows (the grid has 3 columns, so 6 or 9 items fill it evenly).
@@ -18,12 +18,17 @@ last, and an old one counts as a throwback).
 1. Every event starting in the next 6 weeks is featured. Past events are unflagged.
 2. Only the latest newsletter is featured. Unflag the previous one.
 3. One throwback: a featured item older than 12 months.
-4. Fill up to at least six with the latest items.
+4. Always feature exactly one software project. The homepage selects it automatically using
+   the newest valid `modifiedDate` in `src/content/software`. Production builds choose randomly
+   among ties or across all projects if no dates are usable. The card uses the project summary
+   and image with fallbacks. Leave hero fields off software entries and only change
+   `modifiedDate` for substantive updates.
+5. Count the automatic software card towards the minimum. Fill up to at least six with the latest items.
 
 ## Steps
 
 1. Run `npm run check:highlights` (or `node scripts/check-highlights.mjs`) to see what breaks the rules.
-2. List what is featured now:
+2. List manual highlights (the automatic software card is additional):
    `grep -rl '^herotext:' src/content`
 3. List recent content (posts, podcasts, newsletters, events, books, music, games, gear) by date to
    find the newest candidates. For gear, use `modifiedDate`. Look at `git log -- src/content` to see what has been added

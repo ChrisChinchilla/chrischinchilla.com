@@ -1,5 +1,7 @@
 ---
 title: Vale MCP
+image: https://pub-64929e18c23f44348607366a98f796bc.r2.dev/software/vale-mcp.webp
+image_alt: Vale MCP’s check_text response lists one warning and two suggestions for a sample sentence.
 github_repo: ChrisChinchilla/Vale-MCP
 platform: 'Any MCP client (Claude Desktop, Cursor, VS Code) on macOS, Windows, and Linux'
 requirements: 'Node.js 22 or later and Vale 3.0 or later'

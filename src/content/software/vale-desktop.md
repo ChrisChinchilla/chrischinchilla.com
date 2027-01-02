@@ -1,5 +1,7 @@
 ---
 title: Vale Desktop
+image: https://pub-64929e18c23f44348607366a98f796bc.r2.dev/software/vale-desktop.webp
+image_alt: Vale Desktop’s General settings preview showing inline suggestions, check delay and performance options.
 platform: 'To be announced'
 requirements: 'To be announced'
 role: 'Creator'

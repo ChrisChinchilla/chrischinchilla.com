@@ -1,5 +1,7 @@
 ---
 title: Apple Style Guide (Vale)
+image: https://pub-64929e18c23f44348607366a98f796bc.r2.dev/software/apple-vale-style-guide.webp
+image_alt: Vale flags wordy phrases and suggests Apple terminology such as “power adapter” instead of “AC adapter”.
 github_repo: ChrisChinchilla/Apple-style-guide
 platform: 'Vale on macOS, Windows, and Linux'
 requirements: 'Vale 1.7.0 or later and a configured StylesPath'

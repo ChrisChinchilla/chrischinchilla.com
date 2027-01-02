@@ -524,7 +524,7 @@ playlist, the old `/videos/<slug>-<id>` URL can't be rebuilt from a title, so th
 
 ### Done: home highlights, affiliate links, image audit (2026-11-05)
 
-- **Home "Highlights"** are items with `herotext` + `heroimage` frontmatter (any of posts, books,
+- **Manual home "Highlights"** are items with `herotext` + `heroimage` frontmatter (any of posts, books,
   events, podcasts, newsletters, stories, music, games, gear; gear sorts by `modifiedDate`), sorted newest first by
   `src/utils/highlighted.ts`; there's no manual order. Current nine (2026-12-31): Fosdem 2027
   Tool the Docs event, Blue Yeti gear, Beaming Power from Space podcast, newsletter 101226, testing
@@ -532,13 +532,13 @@ playlist, the old `/videos/<slug>-<id>` URL can't be rebuilt from a title, so th
   and the Runme (2023) throwback. Building the Sustainable Web was unflagged to keep the grid even.
 - **Standing rule for Highlights:** they must always contain (1) every event starting in the next
   6 weeks, (2) the latest newsletter only (unflag the previous one by removing its `herotext` and
-  `heroimage`), (3) one throwback (a featured item older than 12 months), then (4) fill up to six
+  `heroimage`), (3) one throwback (a featured item older than 12 months), (4) one automatic software card (latest `modifiedDate`, random on production builds for ties or missing dates), then (5) fill up to six
   with the latest items. `scripts/check-highlights.mjs` (`npm run check:highlights`) checks this and
   runs as `prebuild`, so it also runs on every Netlify build including the Tue/Thu/Sat scheduled ones.
   It only warns in the build log (`--strict` exits 1); read the log or run it when publishing a
   newsletter or event. Past events also get flagged. The throwback is picked by hand (2026-12-23:
   `posts/2023/runme.md`, before that `posts/2023/apple-shortcuts-obsidian.md`; an earlier off-site DZone throwback was removed by
-  Chris, so prefer posts with their own page). Selection is still manual frontmatter, not
+  Chris, so prefer posts with their own page). Throwback selection is still manual frontmatter, not
   automatic. The `update-highlights` skill (`.claude/skills/update-highlights/SKILL.md`) has
   the full procedure.
 - **Affiliate links:** swept content for unlinked mentions of `support.json` affiliate products and

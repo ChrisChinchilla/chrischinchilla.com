@@ -24,7 +24,7 @@ const cardSummary = plainSummary.length > 220 ? plainSummary.slice(0, 220).trimE
 ---
 
 <article class="mb-6 transition px-4">
-  <div class="relative md:h-72 max-w-6xl mx-auto rounded drop-shadow-lg mb-6">
+  <div class="image-slot mb-6">
     <ContentImage
       src={podcast.image ? podcast.image.att_href : techLoungeImage}
       alt={podcastTitle || 'Tech Lounge'}
@@ -35,7 +35,6 @@ const cardSummary = plainSummary.length > 220 ? plainSummary.slice(0, 220).trimE
       format="png"
       loading="lazy"
       decoding="async"
-      class="object-contain md:h-full mb-6 rounded drop-shadow-lg"
     />
   </div>
 

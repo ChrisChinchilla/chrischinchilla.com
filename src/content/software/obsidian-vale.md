@@ -1,5 +1,7 @@
 ---
 title: Obsidian Vale
+image: https://pub-64929e18c23f44348607366a98f796bc.r2.dev/software/obsidian-vale.webp
+image_alt: Obsidian Vale’s GitHub README lists inline highlighting, real-time checking and interactive tooltips.
 github_repo: ChrisChinchilla/obsidian-vale
 platform: 'Obsidian on desktop'
 requirements: 'Obsidian 1.7.0 or later; Vale installed and configured'
